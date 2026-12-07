@@ -74,7 +74,7 @@ export async function onRequest({
   let decoded: string;
   try {
     const raw = atob(header.slice("Basic ".length).trim());
-    decoded = new TextDecoder().decode(
+    decoded = new TextDecoder("utf-8", { fatal: true }).decode(
       Uint8Array.from(raw, (char) => char.charCodeAt(0)),
     );
   } catch {

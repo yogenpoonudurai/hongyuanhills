@@ -99,6 +99,18 @@ describe("site gate middleware", () => {
     expect(response.status).toBe(200);
   });
 
+  it("rejects credentials containing malformed UTF-8", async () => {
+    const env = {
+      SITE_GATE_USERNAME: "\uFFFD",
+      SITE_GATE_PASSWORD: "secret",
+    };
+    const header = `Basic ${btoa(`\x80:secret`)}`;
+    const { context, next } = makeContext({ Authorization: header }, env);
+    const response = await onRequest(context);
+    expect(next).not.toHaveBeenCalled();
+    expect(response.status).toBe(401);
+  });
+
   it("passes through with the correct credentials", async () => {
     const { context, next } = makeContext({
       Authorization: basic("review", "secret"),
