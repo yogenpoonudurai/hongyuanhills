@@ -82,6 +82,8 @@ type SiteCopy = {
     legalNote: string;
     privacy: string;
     terms: string;
+    reviewLine: string;
+    reviewNotice: string;
   };
   whatsapp: { booking: string; general: string; funeral: string };
 };
@@ -140,6 +142,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       legalNote: "隐私政策与使用条款。",
       privacy: "隐私政策",
       terms: "使用条款",
+      reviewLine:
+        "由 FiraCloudTech 制作 · 客户审阅版本。图片及内容版权归 FiraCloudTech 所有，直至正式交付。",
+      reviewNotice: "客户审阅版 · © FiraCloudTech",
     },
     whatsapp: {
       booking: "您好，我想预约参观宏缘宝地。",
@@ -200,6 +205,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       legalNote: "Privacy policy and terms of use.",
       privacy: "Privacy Policy",
       terms: "Terms of Use",
+      reviewLine:
+        "Prepared by FiraCloudTech · client review copy. Images and content © FiraCloudTech until handover.",
+      reviewNotice: "Client review copy · © FiraCloudTech",
     },
     whatsapp: {
       booking: "Hello, I would like to book a visit to Hong Yuan Hills.",

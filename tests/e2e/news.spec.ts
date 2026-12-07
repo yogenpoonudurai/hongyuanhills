@@ -52,7 +52,9 @@ test.describe("news and updates", () => {
     await page.goto("/");
     const section = page.locator("#news");
     await expect(section.getByRole("heading", { name: "最新消息" })).toBeVisible();
-    const postLinks = section.locator('a[href^="/news/"]');
+    const postLinks = section.locator(
+      'a[href^="/news/"]:not([href="/news/"])',
+    );
     await expect(postLinks).toHaveCount(approvedSiteContract.homeNews.length);
     for (const post of approvedSiteContract.homeNews) {
       const postLink = section.getByRole("link", { name: post.title });

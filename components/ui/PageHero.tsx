@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { ReviewBadge } from "@/components/layout/ReviewBadge";
 import { Picture } from "@/components/ui/Picture";
 import type { ImageRef, Locale } from "@/content/types";
 
@@ -38,10 +39,12 @@ export function PageHero({
         width={image.width}
         height={image.height}
         priority
+        mark={false}
         className="absolute inset-0 -z-10"
         imgClassName="h-full w-full object-cover opacity-75"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/75 via-ink/40 to-ink/85" />
+      <ReviewBadge className="absolute bottom-4 right-4 md:bottom-6 md:right-6" />
       <div className="container-page flex min-h-[62dvh] flex-col justify-end py-14 md:min-h-[68dvh] md:py-24">
         <Breadcrumbs
           items={breadcrumbs}

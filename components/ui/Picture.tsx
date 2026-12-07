@@ -1,3 +1,4 @@
+import { REVIEW_MODE } from "@/lib/review";
 import { cn } from "@/lib/utils";
 
 type PictureProps = {
@@ -9,6 +10,8 @@ type PictureProps = {
   className?: string;
   imgClassName?: string;
   priority?: boolean;
+  /** Set false when the caller renders its own badge above an overlay. */
+  mark?: boolean;
 };
 
 export function Picture({
@@ -19,9 +22,12 @@ export function Picture({
   className,
   imgClassName,
   priority = false,
+  mark = true,
 }: PictureProps) {
   return (
-    <picture className={cn("block", className)}>
+    <picture
+      className={cn("block", REVIEW_MODE && mark && "review-mark", className)}
+    >
       <source srcSet={`${src}.webp`} type="image/webp" />
       <img
         src={`${src}.jpg`}

@@ -147,6 +147,47 @@ For local form testing, set `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x000000000000000000
 
 Home page booking and contact page enquiries open a prefilled WhatsApp conversation. Production form submissions on pre-planning and ancestral tablets require real Turnstile keys, a verified Resend domain, and `ALLOWED_ORIGINS` set to the live domain.
 
+## Client review build (pre-handover)
+
+Until handover the deployment is a private client review build:
+
+- `functions/_middleware.ts` protects every request with HTTP Basic Auth. Pages, images, fonts, `_next` assets, `sitemap.xml` and `/api/lead` all return `401` without credentials, so anonymous crawlers cannot scrape the site.
+- Every photo carries a small "© FiraCloudTech" badge, the footer adds a FiraCloudTech copyright line, and a fixed review pill is shown. These are controlled by `NEXT_PUBLIC_REVIEW_MODE`, which is on unless set to `false`.
+- Both locales emit `noindex, nofollow` in page metadata while review mode is on.
+
+### Configure in Cloudflare Pages
+
+Set these on the Pages project (Production, and Preview if used):
+
+| Variable | Value | Notes |
+| --- | --- | --- |
+| `SITE_GATE_ENABLED` | `true` | Set `false` at handover; no rebuild needed. |
+| `SITE_GATE_USERNAME` | Client-facing username | Plain variable. |
+| `SITE_GATE_PASSWORD` | Strong password | Add as an encrypted variable. |
+| `NEXT_PUBLIC_REVIEW_MODE` | `true` | Build-time. Set `false` and redeploy at handover. |
+
+Also set **Settings → Functions → Fail mode** to **Fail closed**. With fail-open, exhausted Functions quota would serve static files without the gate.
+
+Share the deployment URL and credentials with the client out of band.
+
+### Test locally
+
+`.dev.vars` holds local-only gate credentials (`review` / `client-review`).
+
+```sh
+npm run preview:local
+curl -i http://localhost:8788/                        # 401
+curl -i -u review:client-review http://localhost:8788/  # 200
+```
+
+`npm run dev` runs Next without the Pages runtime, so the gate only applies to the Pages build.
+
+### Handover
+
+1. Set `SITE_GATE_ENABLED=false` in the Pages dashboard (takes effect on the next request).
+2. Set `NEXT_PUBLIC_REVIEW_MODE=false` and redeploy so the badges, footer line and review pill disappear and indexing is allowed again.
+3. Optionally delete `SITE_GATE_USERNAME` and `SITE_GATE_PASSWORD`.
+
 ## Repository notes
 
 - `references/` is ignored because it contains 1.3 GB of client source media.

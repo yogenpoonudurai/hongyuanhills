@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { ReviewNotice } from "@/components/layout/ReviewNotice";
 import { siteCopy } from "@/content/site";
 import type { Locale } from "@/content/types";
 
@@ -28,6 +29,7 @@ export function SiteShell({
       </main>
       <Footer locale={locale} />
       <MobileActionBar locale={locale} />
+      <ReviewNotice locale={locale} />
     </div>
   );
 }

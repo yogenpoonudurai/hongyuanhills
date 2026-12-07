@@ -4,6 +4,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { homeCopy } from "@/content/home";
 import { fontClassNames } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/metadata";
+import { REVIEW_MODE } from "@/lib/review";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   },
   description: homeCopy.en.meta.description,
   icons: { icon: "/favicon.ico" },
+  robots: REVIEW_MODE ? { index: false, follow: false } : undefined,
 };
 
 export const viewport: Viewport = {

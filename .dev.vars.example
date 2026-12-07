@@ -7,3 +7,12 @@ ALLOWED_ORIGINS=http://localhost:4175
 FORM_ENABLED=true
 EMAIL_TRANSPORT=noop
 TURNSTILE_SECRET_KEY=
+# ---------------------------------------------------------------------------
+# Client review gate (functions/_middleware.ts)
+# Real credentials belong in the Cloudflare Pages dashboard as encrypted
+# variables, never in git. Set SITE_GATE_ENABLED=false to open the site at
+# handover.
+# ---------------------------------------------------------------------------
+SITE_GATE_ENABLED=true
+SITE_GATE_USERNAME=
+SITE_GATE_PASSWORD=

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/content/types";
+import { REVIEW_MODE } from "@/lib/review";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://hongyuanhills.com"
@@ -65,6 +66,8 @@ export function buildMetadata({
       description,
       images: [absoluteImage],
     },
-    robots: { index: true, follow: true },
+    robots: REVIEW_MODE
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
   };
 }

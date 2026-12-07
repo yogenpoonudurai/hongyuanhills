@@ -13,6 +13,7 @@ import { LanguageSwitchLink } from "@/components/layout/LanguageSwitchLink";
 import { ThemeSwitch } from "@/components/layout/ThemeSwitch";
 import { FacebookIcon, InstagramIcon } from "@/components/ui/Icons";
 import { socialProfiles } from "@/content/social";
+import { REVIEW_MODE } from "@/lib/review";
 import Image from "next/image";
 
 export function Footer({ locale }: { locale: Locale }) {
@@ -178,6 +179,11 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="container-page flex flex-col gap-2 py-5 text-[11px] text-ivory/60 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {copy.brand.name} · {copy.brand.latin}. {copy.footer.rights}.
+            {REVIEW_MODE ? (
+              <span className="mt-1 block text-[10px] text-ivory/60">
+                {copy.footer.reviewLine}
+              </span>
+            ) : null}
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a

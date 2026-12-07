@@ -88,7 +88,7 @@ test.describe("content pages", () => {
     });
   });
 
-  test("contact page lists addresses and submits an enquiry", async ({
+  test("contact page lists addresses and routes enquiries to WhatsApp", async ({
     page,
   }) => {
     await page.goto("/contact");
@@ -96,11 +96,10 @@ test.describe("content pages", () => {
       "欢迎预约参观",
     );
     await expect(page.getByText("墓园地址").first()).toBeVisible();
-    await submitLead(page, {
-      section: "#form",
-      submitLabel: "提交预约",
-      expectedType: "visit",
-    });
+    await expect(page.locator("form")).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "通过 WhatsApp 与我们联系" }),
+    ).toBeVisible();
   });
 
   test("ancestral tablets page sends a notify request", async ({ page }) => {
