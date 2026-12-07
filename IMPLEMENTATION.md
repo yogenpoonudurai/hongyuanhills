@@ -25,8 +25,8 @@ All decisions below reflect the confirmed conversation:
 
 - Chinese + English only.
 - No CMS, no WordPress, no Framer, no VPS.
-- Next.js static export on Cloudflare Pages free tier.
-- Forms via one Cloudflare Pages Function.
+- Next.js static export on Cloudflare Workers static assets.
+- Forms via the `worker/index.ts` route at `/api/lead`.
 - Home-page booking and enquiry CTAs open WhatsApp with localized prefilled messages; the contact page also directs visitors to WhatsApp.
 - Pricing is “From RM” where figures exist, otherwise “Price on request”.
 - Price source is the image-only A4 flyers/posters until the client supplies figures.
@@ -40,20 +40,20 @@ All decisions below reflect the confirmed conversation:
 
 ## 1. Executive decision
 
-Build a **bilingual, statically exported Next.js site** deployed to **Cloudflare Pages** (free), with **no CMS** and **no server**. Content lives in the Git repository as typed TypeScript and MDX. The only dynamic endpoint is a **Cloudflare Pages Function** at `POST /api/lead` that validates enquiry forms, verifies Cloudflare Turnstile, and sends the lead through Resend.
+Build a **bilingual, statically exported Next.js site** deployed to **Cloudflare Workers static assets**, with **no CMS** and **no application server**. Content lives in the Git repository as typed TypeScript and MDX. The only dynamic endpoint is the Worker route at `POST /api/lead` that validates enquiry forms, verifies Cloudflare Turnstile, and sends the lead through Resend.
 
 ### Why this architecture
 
 | Requirement | Decision |
 |---|---|
-| Free hosting | Cloudflare Pages free: unlimited static requests/bandwidth, 500 builds/month |
+| Free hosting | Cloudflare Workers static assets |
 | Chinese + English | Pre-rendered `/` (Chinese) and `/en` (English) with correct `lang` and hreflang |
 | Low change volume | Git-based content + deploy; covered by the 3-month retainer |
 | No WordPress security risk | No PHP, no plugins, no database, no admin login |
 | No CMS | Typed content files, build-time validation, preview URLs |
-| Forms | One Pages Function: Turnstile + Zod + Resend |
+| Forms | One Worker route: Turnstile + Zod + Resend |
 | Pricing from image flyers | Structured cards + zoomable flyer image + “Price on request” fallback |
-| Videos | Unlisted YouTube, click-to-load; never hosted on Pages |
+| Videos | Unlisted YouTube, click-to-load; never bundled as site assets |
 | Domain | Keep GoDaddy registration; move nameservers to Cloudflare; preserve email DNS |
 
 ### Rejected alternatives
@@ -221,14 +221,14 @@ Visitor
   ▼
 Cloudflare DNS + CDN + TLS (free)
   │
-  ├── Static pages ───────────────► Cloudflare Pages (out/)
+  ├── Static pages ───────────────► Workers static assets (out/)
   │     ├── /                       zh-Hans
   │     ├── /en                     en
   │     ├── /services/...           bilingual routes
   │     ├── /_headers               security/cache
   │     └── /_redirects             legacy/URL rules
   │
-  └── POST /api/lead ─────────────► Pages Function
+  └── POST /api/lead ─────────────► Worker route
         ├── method + origin + body-size checks
         ├── honeypot
         ├── Zod validation
@@ -249,7 +249,7 @@ No database · No CMS · No server · No admin login
 | Pages static traffic | Unlimited requests/bandwidth | Fine |
 | Pages custom domains | 100 per project | Fine |
 | Pages deployments | 30-day retention; 100 most recent kept | Rollback available |
-| Workers/Pages Functions | 100,000 requests/day, 10 ms CPU, 128 MB, 50 subrequests | Fine for forms |
+| Workers | Runtime limits depend on the configured Workers plan; sufficient for the form handler |
 | Workers Paid (optional) | From $5/month | Only if SSR or higher CPU is ever needed |
 | TLS/CDN/DNS/basic DDoS | Included | Fine |
 | Turnstile | Free | Use on forms |
@@ -278,7 +278,7 @@ Consequences:
 
 - Every route must be statically generated, including dynamic hall routes via `generateStaticParams`.
 - No `next/image` optimizer; images are pre-optimized by a build script.
-- No Next.js server actions; forms use `/api/lead` as a Pages Function.
+- No Next.js server actions; forms use the Worker route at `/api/lead`.
 - No runtime `headers()`/`cookies()`.
 - `_headers` and `_redirects` live in `public/` and are copied into `out/`.
 - Verify `out/404.html` is generated; otherwise provide a static `public/404.html`.
@@ -319,14 +319,14 @@ Each route group owns a root layout; shared UI lives in `components/`. Verify in
 | Content validation | Zod + `tsx` script | Fail the build on missing translations/prices |
 | Icons | Local inline SVG components | No icon-library payload |
 | Forms | Native form + shared Zod schema | No form-library overhead |
-| Serverless form handler | Cloudflare Pages Function | Free, same platform |
+| Serverless form handler | Cloudflare Worker route | Same platform |
 | Email | Resend | Simple API, free tier for low volume |
 | Spam protection | Cloudflare Turnstile | Free, privacy-friendly |
 | Images | `sharp` build script + `<picture>` | AVIF/WebP with responsive widths |
 | Video | Unlisted YouTube + click-to-load poster | No hosting cost, no Pages file-size issue |
 | Tests | Vitest + `@cloudflare/vitest-pool-workers` + Playwright + axe | Unit/integration/E2E/a11y |
 | CI | GitHub Actions | Lint, typecheck, content validation, tests, build |
-| Hosting | Cloudflare Pages | Free tier, previews, SSL, CDN |
+| Hosting | Cloudflare Workers static assets | Workers Builds and `wrangler.toml` |
 | Validation gate | `no-mistakes` | Review/test/lint/push/PR/CI gate |
 
 ### 7.2 Repository layout
@@ -416,8 +416,8 @@ hongyuanhills/
 
 ### 7.3 Node version
 
-- Local: Node 22 LTS (recommended for parity with Cloudflare Pages).
-- Cloudflare Pages build env: `NODE_VERSION=22`.
+- Local: Node 22 LTS.
+- Cloudflare Workers Builds environment: `NODE_VERSION=22`.
 - Do not rely on Node 26 locally for deploy parity; pin `.nvmrc` to 22.
 
 ---
@@ -1176,7 +1176,7 @@ Measure before claiming; budgets are targets, not guarantees.
   - Lead forms/Turnstile
   - Analytics consent
 - No heavy carousel/animation libraries.
-- Cloudflare Pages immutable hashed assets; HTML short cache.
+- Cloudflare Workers static assets serve immutable hashed assets; HTML has a short cache.
 - `_headers` cache rules:
   - `/_next/static/*` → `public, max-age=31536000, immutable`
   - images/fonts → long cache
@@ -1251,7 +1251,7 @@ All statuses below are **Planned** until the code exists. Do not report a test a
 - Turnstile test keys in local/CI.
 - `EMAIL_TRANSPORT=noop` in CI/preview.
 - Test inbox for staging.
-- `wrangler pages dev out` for Functions integration.
+- `wrangler dev --port 8788` for Worker integration.
 - No live emails from CI; no destructive DNS tests.
 
 **Regression rule**
@@ -1278,23 +1278,24 @@ Steps:
 6. `npm run typecheck`.
 7. `npm run test:unit`.
 8. `npm run build`.
-9. `npm run test:e2e` (Playwright; start `wrangler pages dev out` with test env).
+9. `npm run test:e2e` (Playwright; start `wrangler dev --port 8788` with test env).
 10. Lighthouse CI (optional; run on key pages, fail on budget).
 11. Upload Playwright/Lighthouse artifacts on failure.
 
 Concurrency: cancel in-progress runs for the same ref.
 
-### 18.2 Cloudflare Pages
+### 18.2 Cloudflare Workers
 
-- Connect the GitHub repository to a Pages project.
+- Connect the GitHub repository to the existing `hongyuanhills` Worker with Workers Builds.
 - Production branch: `main`.
 - Build command: `npm run build`.
-- Build output: `out`.
+- Deploy command: `npx wrangler deploy` (the Workers Builds default).
+- Static asset directory: `out` (configured in `wrangler.toml`).
 - `NODE_VERSION=22`.
-- Preview deployments for all non-production branches.
+- Runtime and build variables are configured separately; review gate secrets belong in dashboard runtime secrets.
 - Production env vars and preview env vars are separate.
 - Preview uses `EMAIL_TRANSPORT=noop` and Turnstile test keys; no real emails.
-- Preview must allow its own origin in `ALLOWED_ORIGINS` (or the Function must explicitly permit the project’s `*.pages.dev` origin) or preview form submissions will be rejected by the origin check.
+- Preview must allow its own origin in `ALLOWED_ORIGINS` or form submissions will be rejected by the origin check.
 - Production uses Resend + real Turnstile keys.
 
 ### 18.3 `no-mistakes` validation gate
@@ -1320,7 +1321,7 @@ no-mistakes axi run --intent "<full user intent and decisions>"
 
 **Intent template:**
 
-> Build the Hong Yuan Hills bilingual memorial-park site without a CMS. Use static-export Next.js on Cloudflare Pages free tier; Chinese at `/`, English at `/en`; typed TS/MDX content; pricing as “From RM” from image flyers with “Price on request” fallback; use WhatsApp as the point of communication, with localized prefilled booking and enquiry CTAs on the home page and a WhatsApp CTA on the contact page; do not add on-site contact or booking forms; no WordPress/Framer/VPS; preserve GoDaddy domain and email DNS; mobile-first, accessible, performance-budgeted.
+> Build the Hong Yuan Hills bilingual memorial-park site without a CMS. Use static-export Next.js on Cloudflare Workers static assets; Chinese at `/`, English at `/en`; typed TS/MDX content; pricing as “From RM” from image flyers with “Price on request” fallback; use WhatsApp as the point of communication, with localized prefilled booking and enquiry CTAs on the home page and a WhatsApp CTA on the contact page; do not add on-site contact or booking forms; no WordPress/Framer/VPS; preserve GoDaddy domain and email DNS; mobile-first, accessible, performance-budgeted.
 
 **Rules:**
 
@@ -1342,7 +1343,7 @@ no-mistakes axi run --intent "<full user intent and decisions>"
 
 ### 18.5 Rollback
 
-- Cloudflare Pages dashboard: rollback to a previous deployment.
+- Cloudflare dashboard: rollback to a previous Worker deployment.
 - Or revert the commit on `main` and redeploy.
 - No database migrations; DNS unchanged.
 - Form endpoint can be disabled via `FORM_ENABLED=false` (returns 503 with WhatsApp fallback).
@@ -1350,9 +1351,9 @@ no-mistakes axi run --intent "<full user intent and decisions>"
 
 ---
 
-## 19. Cloudflare Pages setup and DNS cutover
+## 19. Cloudflare Workers setup and DNS cutover
 
-### 19.1 Cloudflare Pages project
+### 19.1 Cloudflare Worker
 
 - Project: `hongyuanhills`.
 - Build command: `npm run build`.
@@ -1363,14 +1364,14 @@ no-mistakes axi run --intent "<full user intent and decisions>"
 - Canonical host: `https://hongyuanhills.com` (301 from `www`).
 - SSL: automatic.
 - Preview deployments: enabled.
-- Functions: `functions/` directory auto-discovered.
-- `wrangler.toml` for local dev and compatibility date.
-- Local: `npm run build && npx wrangler pages dev out`.
+- Entry point: `worker/index.ts`.
+- `wrangler.toml` configures the `ASSETS` binding and `run_worker_first` review gate.
+- Local: `npm run build && npx wrangler dev --port 8788`.
 
 ### 19.2 Domain and DNS
 
 - Keep registration at GoDaddy; do not buy hosting.
-- Apex custom domain on Pages requires Cloudflare nameservers.
+- Apex custom domain requires Cloudflare nameservers.
 - Before changing nameservers:
   - Export all DNS records: A, AAAA, CNAME, MX, TXT (SPF, DKIM, DMARC, verification), CAA.
   - Confirm email provider (`info@hyhills.com`): GoDaddy email, Google Workspace, Microsoft 365.
@@ -1404,12 +1405,12 @@ Map:
 - `/coming-soon` → `/` or `/contact` (301)
 - English equivalents under `/en/...`
 
-Keep the Framer site live until the new deployment is tested on `*.pages.dev`; then cut over. Do not cancel Framer/GoDaddy hosting until 2 weeks after stable.
+Keep the Framer site live until the new deployment is tested on its `workers.dev` URL; then cut over. Do not cancel Framer/GoDaddy hosting until 2 weeks after stable.
 
 ### 19.4 Cloudflare free-tier operating rules
 
 - Watch the 100,000 Functions requests/day; static traffic is unlimited.
-- Keep videos off Pages.
+- Keep videos off the Worker asset bundle.
 - Keep each file <25 MiB; total files <20,000.
 - Avoid a build per commit; 500/month is enough.
 - Add an uptime monitor; free plan has no SLA.
@@ -1425,14 +1426,14 @@ Keep the Framer site live until the new deployment is tested on `*.pages.dev`; t
 - GA4 (consent): conversions (call, WhatsApp, form, video, map).
 - Uptime monitor: `/` and `/en` every 5 minutes.
 - Resend dashboard: delivery/bounce/complaint.
-- Cloudflare Pages deployment notifications (email/Slack).
+- Cloudflare Worker deployment notifications (email/Slack).
 - Search Console: indexing, queries, Core Web Vitals.
 - 404 monitoring via Cloudflare analytics or a lightweight page-view event.
 
 ### 20.2 Logs
 
-- Pages Function logs: request id, type, status, duration; no PII.
-- `npx wrangler pages deployment tail` for live debugging.
+- Worker logs: request id, type, status, duration; no PII.
+- `npx wrangler tail` for live debugging.
 - No tokens or form contents in logs.
 - Retain logs only as long as needed.
 
@@ -1457,7 +1458,7 @@ Keep the Framer site live until the new deployment is tested on `*.pages.dev`; t
 
 ### 20.4 Launch
 
-1. Deploy to `*.pages.dev`; smoke test desktop/mobile.
+1. Deploy to the Worker’s `workers.dev` URL; smoke test desktop/mobile.
 2. Test forms with a real inbox.
 3. Check SSL, headers, redirects, 404.
 4. Cut DNS; monitor 24h.
@@ -1627,7 +1628,7 @@ NEXT_PUBLIC_GTM_ID=
 NEXT_PUBLIC_META_PIXEL_ID=
 ```
 
-### Server / Pages Function secrets
+### Worker secrets
 
 ```bash
 RESEND_API_KEY=
@@ -1722,9 +1723,9 @@ npm run build
 # Preview static output
 npx serve out
 
-# Full-stack local (Pages Functions + static)
+# Full-stack local (Worker + static assets)
 npm run build
-npx wrangler pages dev out
+npx wrangler dev --port 8788
 
 # E2E
 npm run test:e2e
