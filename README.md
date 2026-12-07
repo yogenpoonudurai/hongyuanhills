@@ -161,7 +161,7 @@ Set these on the Pages project (Production, and Preview if used):
 
 | Variable | Value | Notes |
 | --- | --- | --- |
-| `SITE_GATE_ENABLED` | `true` | Set `false` at handover; no rebuild needed. |
+| `SITE_GATE_ENABLED` | `true` | Set `false` at handover and deploy the change. |
 | `SITE_GATE_USERNAME` | Client-facing username | Plain variable. |
 | `SITE_GATE_PASSWORD` | Strong password | Add as an encrypted variable. |
 | `NEXT_PUBLIC_REVIEW_MODE` | `true` | Build-time. Set `false` and redeploy at handover. |
@@ -184,7 +184,7 @@ curl -i -u review:client-review http://localhost:8788/  # 200
 
 ### Handover
 
-1. Set `SITE_GATE_ENABLED=false` in the Pages dashboard (takes effect on the next request).
+1. Set `SITE_GATE_ENABLED=false` in the Pages dashboard and deploy the change to disable the gate.
 2. Set `NEXT_PUBLIC_REVIEW_MODE=false` and redeploy so the badges, footer line and review pill disappear and indexing is allowed again.
 3. Optionally delete `SITE_GATE_USERNAME` and `SITE_GATE_PASSWORD`.
 
