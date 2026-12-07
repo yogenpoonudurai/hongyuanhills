@@ -11,21 +11,26 @@ test.describe("WhatsApp booking and contact", () => {
   }) => {
     await page.goto("/");
 
-    const headerBooking = page.getByRole("link", { name: "预约参观" }).first();
-    await expect(headerBooking).toHaveAttribute(
-      "href",
-      approvedWhatsAppHref(approvedSiteContract.whatsapp.messages.zh.booking),
+    const bookingHref = approvedWhatsAppHref(
+      approvedSiteContract.whatsapp.messages.zh.booking,
     );
-    await expect(headerBooking).toHaveAttribute("target", "_blank");
+    const bookingLinks = page.getByRole("link", {
+      name: "预约参观",
+      exact: true,
+    });
+    const bookingCount = await bookingLinks.count();
+    expect(bookingCount).toBeGreaterThan(0);
+    for (let index = 0; index < bookingCount; index += 1) {
+      await expect(bookingLinks.nth(index)).toHaveAttribute(
+        "href",
+        bookingHref,
+      );
+      await expect(bookingLinks.nth(index)).toHaveAttribute("target", "_blank");
+    }
 
-    const heroBooking = page.getByRole("link", { name: "预约参观" }).nth(1);
-    await expect(heroBooking).toHaveAttribute(
-      "href",
-      approvedWhatsAppHref(approvedSiteContract.whatsapp.messages.zh.booking),
-    );
-    await expect(heroBooking).toHaveAttribute("target", "_blank");
-
-    const heroEnquiry = page.getByRole("link", { name: "WhatsApp 咨询" });
+    const heroEnquiry = page
+      .locator("#top")
+      .getByRole("link", { name: "WhatsApp 咨询" });
     await expect(heroEnquiry).toHaveAttribute(
       "href",
       approvedWhatsAppHref(approvedSiteContract.whatsapp.messages.zh.general),

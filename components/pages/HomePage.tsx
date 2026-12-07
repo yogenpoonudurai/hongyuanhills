@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/Icons";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ReviewBadge } from "@/components/layout/ReviewBadge";
 import { Picture } from "@/components/ui/Picture";
 import { SocialSection } from "@/components/sections/SocialSection";
 import { aboutImages } from "@/content/about";
@@ -114,10 +115,12 @@ export function HomePage({ locale }: { locale: Locale }) {
           width={1600}
           height={900}
           priority
+          mark={false}
           className="absolute inset-0 -z-10"
           imgClassName="h-full w-full object-cover opacity-80"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/30 to-jade-deep/95" />
+        <ReviewBadge className="absolute bottom-4 right-4 md:bottom-6 md:right-6" />
         <span aria-hidden="true" className="absolute right-6 top-1/3 hidden [writing-mode:vertical-rl] text-[9px] tracking-[0.4em] text-ivory/55 md:block">
           HONG YUAN HILLS · KLUANG
         </span>
@@ -228,10 +231,12 @@ export function HomePage({ locale }: { locale: Locale }) {
           alt={groundsImages.pond.alt[locale]}
           width={groundsImages.pond.width}
           height={groundsImages.pond.height}
+          mark={false}
           className="absolute inset-0 -z-10"
           imgClassName="h-full w-full object-cover opacity-75"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-jade-deep/95 via-jade-deep/25 to-transparent" />
+        <ReviewBadge className="absolute bottom-4 right-4 md:bottom-6 md:right-6" />
         <div className="container-page grid gap-8 pb-16 pt-40 md:grid-cols-[0.7fr_0.3fr] md:items-end md:pb-24">
           <div>
             <p className="eyebrow text-gold-light">{copy.grounds.eyebrow}</p>
