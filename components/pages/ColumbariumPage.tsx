@@ -151,7 +151,7 @@ export function ColumbariumPage({ locale }: { locale: Locale }) {
                           locale,
                           `/services/columbarium/${hall.slug}`,
                         )}
-                        className="font-display text-lg text-ink transition hover:text-jade"
+                        className="inline-flex min-h-6 items-center font-display text-lg text-ink transition hover:text-jade"
                       >
                         {hall.name[locale]}
                       </a>
