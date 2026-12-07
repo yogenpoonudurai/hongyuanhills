@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { onRequest } from "../../functions/_middleware";
+import { onRequest } from "../../worker/gate";
 
 const credentials = {
   SITE_GATE_ENABLED: "true",

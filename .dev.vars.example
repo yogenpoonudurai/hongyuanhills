@@ -1,4 +1,4 @@
-# Local Cloudflare Pages Functions secrets for `wrangler pages dev`.
+# Local Cloudflare Worker secrets for `wrangler dev`.
 # Copy to `.dev.vars` (gitignored) and fill in test values.
 LEAD_NOTIFICATION_EMAIL=
 FROM_EMAIL=
@@ -8,10 +8,10 @@ FORM_ENABLED=true
 EMAIL_TRANSPORT=noop
 TURNSTILE_SECRET_KEY=
 # ---------------------------------------------------------------------------
-# Client review gate (functions/_middleware.ts)
-# Real credentials belong in the Cloudflare Pages dashboard as encrypted
+# Client review gate (worker/gate.ts)
+# Real credentials belong in the Cloudflare dashboard as encrypted
 # variables, never in git. Set SITE_GATE_ENABLED=false to open the site at
-# handover.
+# handover, then redeploy.
 # ---------------------------------------------------------------------------
 SITE_GATE_ENABLED=true
 SITE_GATE_USERNAME=

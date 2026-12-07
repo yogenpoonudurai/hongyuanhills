@@ -1,4 +1,4 @@
-import { fieldErrors, leadSchema } from "../../lib/lead-schema";
+import { fieldErrors, leadSchema } from "../lib/lead-schema";
 
 type Env = {
   FORM_ENABLED?: string;

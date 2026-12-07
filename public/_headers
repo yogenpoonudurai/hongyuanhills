@@ -1,4 +1,4 @@
-# Security and caching headers for Cloudflare Pages.
+# Security and caching headers for Cloudflare Workers static assets.
 # Inline scripts/styles are allowed for the static Next.js runtime and the
 # small number of inline style attributes used by the design; there is no
 # user-generated HTML. Tighten to hashes when the CSP is audited.

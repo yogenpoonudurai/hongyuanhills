@@ -19,6 +19,7 @@ export function FourGuardians({
   return (
     <div
       className="grid grid-cols-3 gap-2"
+      role="group"
       aria-label={label}
     >
       <div />
