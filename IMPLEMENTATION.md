@@ -1293,7 +1293,7 @@ Concurrency: cancel in-progress runs for the same ref.
 - Deploy command: `npx wrangler deploy` (the Workers Builds default).
 - Static asset directory: `out` (configured in `wrangler.toml`).
 - `NODE_VERSION=22`.
-- Runtime and build variables are configured separately; review gate secrets belong in dashboard runtime secrets.
+- Build variables are configured in Workers Builds. Non-secret runtime variables are owned by `wrangler.toml [vars]`; secrets such as review gate credentials are set separately with `wrangler secret put` or as dashboard secrets.
 - Production env vars and preview env vars are separate.
 - Preview uses `EMAIL_TRANSPORT=noop` and Turnstile test keys; no real emails.
 - Preview must allow its own origin in `ALLOWED_ORIGINS` or form submissions will be rejected by the origin check.
@@ -1629,17 +1629,22 @@ NEXT_PUBLIC_GTM_ID=
 NEXT_PUBLIC_META_PIXEL_ID=
 ```
 
-### Worker secrets
+### Worker runtime values
 
 ```bash
+# Worker secrets
 RESEND_API_KEY=
 TURNSTILE_SECRET_KEY=
+
+# Non-secret runtime variables (configured in wrangler.toml [vars])
 LEAD_NOTIFICATION_EMAIL=
 FROM_EMAIL=
 ALLOWED_ORIGINS=https://hongyuanhills.com,https://www.hongyuanhills.com
 FORM_ENABLED=true
 EMAIL_TRANSPORT=resend   # use "noop" in CI/preview
 ```
+
+Dashboard-only plain variables are dropped on deployment when a Wrangler config is present. Keep secrets out of `wrangler.toml` and configure them with `wrangler secret put` or the dashboard's Secret type.
 
 ### Build
 
