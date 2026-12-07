@@ -111,7 +111,7 @@ export function Header({ locale }: { locale: Locale }) {
             <a
               href={switchHref}
               className={cn(
-                "py-1 font-semibold transition",
+                "inline-flex py-1 font-semibold transition",
                 transparent
                   ? "text-gold-light hover:text-ivory"
                   : "text-jade hover:text-gold",
@@ -144,7 +144,7 @@ export function Header({ locale }: { locale: Locale }) {
               key={item.id}
               href={localizedHref(locale, item.href)}
               className={cn(
-                "text-[14px] font-medium tracking-[0.08em] py-1 transition",
+                "inline-flex py-1 text-[14px] font-medium tracking-[0.08em] transition",
                 transparent
                   ? "text-ivory/80 hover:text-gold-light"
                   : "text-ink/80 hover:text-jade",
@@ -288,7 +288,7 @@ export function Header({ locale }: { locale: Locale }) {
               <div className="mt-8 space-y-3 border-t border-line pt-6">
                 <a
                   href={telHref(contact.phone24h)}
-                  className="flex items-center gap-3 text-sm text-ink"
+                  className="flex min-h-6 items-center gap-3 text-sm text-ink"
                 >
                   <PhoneIcon className="h-4 w-4 text-jade" />
                   {contact.phone24hDisplay}
@@ -297,14 +297,14 @@ export function Header({ locale }: { locale: Locale }) {
                   href={waLink(copy.whatsapp.booking, contact.whatsappBooking)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 text-sm text-ink"
+                  className="flex min-h-6 items-center gap-3 text-sm text-ink"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-jade" />
                   {copy.cta.whatsapp}
                 </a>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="flex items-center gap-3 text-sm text-ink"
+                  className="flex min-h-6 items-center gap-3 text-sm text-ink"
                 >
                   <MailIcon className="h-4 w-4 text-jade" />
                   {contact.email}

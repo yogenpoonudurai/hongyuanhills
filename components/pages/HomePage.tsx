@@ -146,7 +146,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="py-1 text-sm text-ivory/80 underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
+              className="inline-flex py-1 text-sm text-ivory/80 underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
             >
               {copy.hero.secondary}
             </a>
@@ -536,7 +536,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="py-1 text-sm text-ivory/75 underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
+                className="inline-flex py-1 text-sm text-ivory/75 underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
               >
                 {ui.cta.whatsapp}
               </a>

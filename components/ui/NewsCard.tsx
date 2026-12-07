@@ -48,7 +48,7 @@ export function NewsCard({
         </p>
         <a
           href={href}
-          className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-jade transition hover:text-gold"
+          className="mt-4 inline-flex items-center gap-1.5 py-1 text-xs font-semibold text-jade transition hover:text-gold"
         >
           {copy.article.readMore}
           <ArrowRightIcon className="h-3.5 w-3.5" />

@@ -36,7 +36,7 @@ export function Breadcrumbs({
               <a
                 href={item.href}
                 className={cn(
-                  "transition hover:text-gold-light",
+                  "inline-flex py-1 transition hover:text-gold-light",
                   tone === "light" && "hover:text-jade",
                 )}
               >

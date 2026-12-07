@@ -289,7 +289,7 @@ export function HallPage({ hall, locale }: { hall: Hall; locale: Locale }) {
             </div>
             <a
               href={localizedHref(locale, "/services/columbarium")}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-gold-light transition hover:text-ivory"
+              className="inline-flex items-center gap-2 py-0.5 text-sm font-semibold text-gold-light transition hover:text-ivory"
             >
               {locale === "zh" ? "返回骨灰殿" : "Back to Columbarium"}
               <ArrowRightIcon className="h-4 w-4" />
