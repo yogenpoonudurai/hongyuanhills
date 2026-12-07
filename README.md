@@ -139,10 +139,12 @@ The site is a Worker with static assets:
 1. Create a Worker with Workers Builds connected to the Git repository, or reuse the existing `hongyuanhills` Worker.
 2. Build command: `npm run build`.
 3. Deploy command: `npx wrangler deploy` (the Workers Builds default).
-4. Set `NODE_VERSION=22` and the environment variables.
-5. Workers Builds keeps build-time and runtime variables separate:
-   - Build variables: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_REVIEW_MODE`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, and the contact numbers.
-   - Runtime variables and secrets: `SITE_GATE_*`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `FROM_EMAIL`, `LEAD_NOTIFICATION_EMAIL`, `ALLOWED_ORIGINS`, `FORM_ENABLED`, `EMAIL_TRANSPORT`.
+4. Set `NODE_VERSION=22` and the build variables.
+5. Non-secret runtime variables live in `wrangler.toml [vars]`.
+   Workers Builds treats the Wrangler config as the source of truth, so variables set only in the dashboard disappear on the next deployment.
+   Secrets are not stored in the config.
+   Add `SITE_GATE_PASSWORD`, `TURNSTILE_SECRET_KEY`, and `RESEND_API_KEY` (when used) as Worker secrets with `wrangler secret put` or the dashboard's Secret type.
+   Build variables: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_REVIEW_MODE`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, and the contact numbers.
 6. Add custom domains `hongyuanhills.com` and `www.hongyuanhills.com` after handover.
 7. Keep the domain registered at GoDaddy, but point its nameservers to Cloudflare for the apex domain. Export and preserve MX/SPF/DKIM/DMARC records before switching.
 
@@ -173,12 +175,16 @@ Set these on the Worker (Production):
 
 | Variable | Value | Notes |
 | --- | --- | --- |
-| `SITE_GATE_ENABLED` | `true` | Set `false` at handover and redeploy. |
-| `SITE_GATE_USERNAME` | Client-facing username | Plain variable. |
-| `SITE_GATE_PASSWORD` | Strong password | Add as an encrypted secret. |
+| `SITE_GATE_ENABLED` | `true` | In `wrangler.toml [vars]`. Set `false`, commit and redeploy at handover. |
+| `SITE_GATE_USERNAME` | Client-facing username | In `wrangler.toml [vars]`. |
+| `SITE_GATE_PASSWORD` | Strong password | Worker secret, not in the config. |
 | `NEXT_PUBLIC_REVIEW_MODE` | `true` | Build variable. Set `false`, rebuild and redeploy at handover. |
 
-Workers Builds does not share build-time and runtime variables. Put `NEXT_PUBLIC_*` values in the build variables, and gate or form secrets in the runtime variables and secrets.
+`FORM_ENABLED`, `EMAIL_TRANSPORT`, `ALLOWED_ORIGINS`, `FROM_EMAIL` and `LEAD_NOTIFICATION_EMAIL` also live in `wrangler.toml [vars]`.
+`TURNSTILE_SECRET_KEY` and `RESEND_API_KEY` are Worker secrets.
+
+Workers Builds does not share build-time and runtime variables.
+Dashboard-only plain variables are dropped on each deployment when a Wrangler config is present, so put non-secret values in `[vars]` and secrets in Worker secrets.
 
 If the gate cannot run, the Worker does not serve assets, so the site fails closed.
 

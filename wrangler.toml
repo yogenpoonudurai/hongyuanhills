@@ -4,6 +4,18 @@ main = "worker/index.ts"
 upload_source_maps = true
 workers_dev = true
 
+# Workers Builds treats this file as the source of truth, so variables set
+# only in the dashboard disappear on the next deployment. Secrets are set
+# separately with `wrangler secret put`.
+[vars]
+SITE_GATE_ENABLED = "true"
+SITE_GATE_USERNAME = "client"
+FORM_ENABLED = "true"
+EMAIL_TRANSPORT = "noop"
+ALLOWED_ORIGINS = "https://hongyuanhills.firacloudtech.workers.dev,https://hongyuanhills.com,https://www.hongyuanhills.com"
+FROM_EMAIL = ""
+LEAD_NOTIFICATION_EMAIL = ""
+
 [assets]
 directory = "./out"
 binding = "ASSETS"
