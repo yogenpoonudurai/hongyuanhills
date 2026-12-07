@@ -322,7 +322,7 @@ Each route group owns a root layout; shared UI lives in `components/`. Verify in
 | Email | Resend | Simple API, free tier for low volume |
 | Spam protection | Cloudflare Turnstile | Free, privacy-friendly |
 | Images | `sharp` build script + `<picture>` | AVIF/WebP with responsive widths |
-| Video | Unlisted YouTube + click-to-load poster | No hosting cost, no Pages file-size issue |
+| Video | Unlisted YouTube + click-to-load poster | No hosting cost; videos stay outside the site assets |
 | Tests | Vitest + `@cloudflare/vitest-pool-workers` + Playwright + axe | Unit/integration/E2E/a11y |
 | CI | GitHub Actions | Lint, typecheck, content validation, tests, build |
 | Hosting | Cloudflare Workers static assets | Workers Builds and `wrangler.toml` |
