@@ -15,7 +15,7 @@ export function Breadcrumbs({
     <nav aria-label={label}>
       <ol
         className={cn(
-          "flex flex-wrap items-center gap-2 text-[11px] tracking-[0.08em]",
+          "flex flex-wrap items-center gap-2 text-[12px] tracking-[0.08em]",
           tone === "dark" ? "text-ivory/70" : "text-stone",
         )}
       >
@@ -36,7 +36,7 @@ export function Breadcrumbs({
               <a
                 href={item.href}
                 className={cn(
-                  "transition hover:text-gold-light",
+                  "inline-flex py-1 transition hover:text-gold-light",
                   tone === "light" && "hover:text-jade",
                 )}
               >

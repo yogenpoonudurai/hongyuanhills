@@ -94,7 +94,7 @@ export function Gallery({
               className="aspect-[4/3]"
               imgClassName="transition duration-500 group-hover:scale-[1.03]"
             />
-            <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/65 to-transparent p-3 text-[11px] font-medium text-ivory opacity-0 transition group-hover:opacity-100">
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/65 to-transparent p-3 text-[12px] font-medium text-ivory opacity-0 transition group-hover:opacity-100">
               {copy.view}
             </span>
           </button>
@@ -114,7 +114,7 @@ export function Gallery({
         {current ? (
           <div className="flex flex-col">
             <div className="flex items-center justify-between border-b border-line px-4 py-2">
-              <span className="text-[10px] uppercase tracking-[0.18em] text-stone">
+              <span className="text-[12px] uppercase tracking-[0.18em] text-stone">
                 {copy.gallery} {(active ?? 0) + 1}/{images.length}
               </span>
               <button

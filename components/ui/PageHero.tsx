@@ -50,7 +50,7 @@ export function PageHero({
           items={breadcrumbs}
           label={locale === "zh" ? "面包屑" : "Breadcrumb"}
         />
-        <p className="mt-8 text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light md:text-xs">
+        <p className="mt-8 text-[12px] font-semibold uppercase tracking-[0.28em] text-gold-light md:text-xs">
           {eyebrow}
         </p>
         <h1 className="mt-3 max-w-4xl font-display text-4xl leading-[1.08] text-ivory sm:text-5xl md:text-6xl">

@@ -117,7 +117,7 @@ export function GroundsPage({ locale }: { locale: Locale }) {
           <p className="font-display text-2xl leading-relaxed text-ink sm:text-3xl">
             “{copy.quote.text}”
           </p>
-          <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-stone">
+          <p className="mt-3 text-[12px] uppercase tracking-[0.2em] text-stone">
             {copy.quote.attribution}
           </p>
         </div>
@@ -183,7 +183,7 @@ export function GroundsPage({ locale }: { locale: Locale }) {
                   <p className="text-sm font-semibold text-jade">
                     {point.title}
                   </p>
-                  <p className="mt-2 text-[15px] leading-7 text-ink/70">
+                  <p className="mt-2 text-[16px] leading-7 text-ink/70">
                     {point.body}
                   </p>
                 </div>
@@ -199,7 +199,7 @@ export function GroundsPage({ locale }: { locale: Locale }) {
               }
               labels={copy.landscape.guardians}
             />
-            <p className="mt-3 text-center text-[11px] tracking-[0.12em] text-stone">
+            <p className="mt-3 text-center text-[12px] tracking-[0.12em] text-stone">
               {locale === "zh" ? "示意图" : "Diagram"}
             </p>
           </div>
@@ -212,7 +212,7 @@ export function GroundsPage({ locale }: { locale: Locale }) {
       >
         <div className="container-page">
           <div className="max-w-2xl">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.28em] text-gold-light">
               {copy.orientations.eyebrow}
             </p>
             <h2 className="mt-3 font-display text-3xl leading-tight sm:text-4xl md:text-5xl">
@@ -226,7 +226,7 @@ export function GroundsPage({ locale }: { locale: Locale }) {
           <div className="mt-10 hidden overflow-hidden border border-ivory/20 md:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-ivory/20 text-[10px] uppercase tracking-[0.18em] text-gold-light">
+                <tr className="border-b border-ivory/20 text-[12px] uppercase tracking-[0.18em] text-gold-light">
                   <th scope="col" className="px-5 py-4 font-semibold">
                     {locale === "zh" ? "朝向" : "Orientation"}
                   </th>
@@ -260,14 +260,14 @@ export function GroundsPage({ locale }: { locale: Locale }) {
                 <p className="text-sm font-semibold text-gold-light">
                   {row.name}
                 </p>
-                <p className="mt-2 text-[15px] leading-7 text-ivory/75">
+                <p className="mt-2 text-[16px] leading-7 text-ivory/75">
                   {row.meaning}
                 </p>
               </div>
             ))}
           </div>
 
-          <p className="mt-6 max-w-3xl text-[15px] leading-7 text-ivory/70">
+          <p className="mt-6 max-w-3xl text-[16px] leading-7 text-ivory/70">
             {copy.orientations.other}
           </p>
         </div>
@@ -283,7 +283,7 @@ export function GroundsPage({ locale }: { locale: Locale }) {
               {copy.soil.points.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-3 border border-line bg-paper p-4 text-[15px] leading-7 text-ink/75"
+                  className="flex items-start gap-3 border border-line bg-paper p-4 text-[16px] leading-7 text-ink/75"
                 >
                   <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
                   {point}
@@ -329,7 +329,7 @@ export function GroundsPage({ locale }: { locale: Locale }) {
                 <h3 className="font-display text-xl text-ink">
                   {section.title}
                 </h3>
-                <p className="mt-3 text-[15px] leading-7 text-ink/70">
+                <p className="mt-3 text-[16px] leading-7 text-ink/70">
                   {section.body}
                 </p>
               </article>
@@ -351,7 +351,7 @@ export function GroundsPage({ locale }: { locale: Locale }) {
                 <p className="font-display text-3xl text-gold-dark">
                   {String(index + 1).padStart(2, "0")}
                 </p>
-                <p className="mt-3 text-[15px] leading-7 text-ink/75">{point}</p>
+                <p className="mt-3 text-[16px] leading-7 text-ink/75">{point}</p>
               </article>
             ))}
           </div>
@@ -387,7 +387,7 @@ export function GroundsPage({ locale }: { locale: Locale }) {
               </p>
             </div>
             <div className="border-t border-line pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-stone">
+              <p className="text-[12px] uppercase tracking-[0.16em] text-stone">
                 {locale === "zh" ? "价格" : "Price"}
               </p>
               <p className="mt-2 font-display text-2xl text-jade">

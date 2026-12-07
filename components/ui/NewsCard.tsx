@@ -32,7 +32,7 @@ export function NewsCard({
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-stone">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-stone">
           <span>{post.category[locale]}</span>
           <time dateTime={post.date}>
             {formatNewsDate(post.date, locale)}
@@ -43,12 +43,12 @@ export function NewsCard({
             {post.title[locale]}
           </a>
         </h3>
-        <p className="mt-2 flex-1 text-[15px] leading-7 text-ink/70">
+        <p className="mt-2 flex-1 text-[16px] leading-7 text-ink/70">
           {post.excerpt[locale]}
         </p>
         <a
           href={href}
-          className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-jade transition hover:text-gold"
+          className="mt-4 inline-flex items-center gap-1.5 py-1 text-xs font-semibold text-jade transition hover:text-gold"
         >
           {copy.article.readMore}
           <ArrowRightIcon className="h-3.5 w-3.5" />

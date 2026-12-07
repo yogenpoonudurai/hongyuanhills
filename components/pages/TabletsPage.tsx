@@ -104,7 +104,7 @@ export function TabletsPage({ locale }: { locale: Locale }) {
           <p className="mt-5 font-display text-3xl">
             {locale === "zh" ? "神主牌" : "Ancestral Tablets"}
           </p>
-          <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-light">
+          <p className="mt-2 text-[12px] font-semibold uppercase tracking-[0.24em] text-gold-light">
             {copy.header.badge}
           </p>
         </div>
@@ -126,7 +126,7 @@ export function TabletsPage({ locale }: { locale: Locale }) {
                 <h3 className="mt-4 font-display text-xl text-ink">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-7 text-ink/70">
+                <p className="mt-2 text-[16px] leading-7 text-ink/70">
                   {item.body}
                 </p>
               </article>

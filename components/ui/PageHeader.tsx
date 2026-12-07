@@ -24,11 +24,11 @@ export function PageHeader({
           label={locale === "zh" ? "面包屑" : "Breadcrumb"}
         />
         {badge ? (
-          <span className="mt-6 inline-flex items-center rounded-full border border-gold-light/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-light">
+          <span className="mt-6 inline-flex items-center rounded-full border border-gold-light/50 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-light">
             {badge}
           </span>
         ) : null}
-        <p className="mt-6 text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light md:text-xs">
+        <p className="mt-6 text-[12px] font-semibold uppercase tracking-[0.28em] text-gold-light md:text-xs">
           {eyebrow}
         </p>
         <h1 className="mt-3 max-w-4xl font-display text-4xl leading-[1.08] sm:text-5xl md:text-6xl">

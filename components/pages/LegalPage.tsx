@@ -66,7 +66,7 @@ export function LegalPage({
       />
 
       <article className="container-page max-w-3xl py-16 md:py-24">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-stone">
+        <p className="text-[12px] uppercase tracking-[0.16em] text-stone">
           {locale === "zh" ? "最后更新" : "Last updated"}: {doc.lastUpdated}
         </p>
 
@@ -106,7 +106,7 @@ export function LegalPage({
         </div>
 
         <div className="mt-12 border-t border-line pt-6">
-          <p className="text-[15px] leading-7 text-ink/70">
+          <p className="text-[16px] leading-7 text-ink/70">
             {doc.contactNote}
           </p>
         </div>

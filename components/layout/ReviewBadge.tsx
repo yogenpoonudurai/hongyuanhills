@@ -8,7 +8,7 @@ export function ReviewBadge({ className }: { className?: string }) {
     <span
       aria-hidden="true"
       className={cn(
-        "pointer-events-none z-10 select-none rounded-sm bg-ink/60 px-1.5 py-0.5 text-[9px] font-semibold leading-none tracking-[0.06em] text-ivory/90 ring-1 ring-ivory/25",
+        "pointer-events-none z-10 select-none rounded-sm bg-ink/60 px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-[0.06em] text-ivory/90 ring-1 ring-ivory/25",
         className,
       )}
     >

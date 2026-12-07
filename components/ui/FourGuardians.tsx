@@ -14,7 +14,7 @@ export function FourGuardians({
   };
 }) {
   const cell =
-    "flex min-h-16 items-center justify-center border border-line bg-paper px-3 py-4 text-center text-[11px] font-medium text-ink/75";
+    "flex min-h-16 items-center justify-center border border-line bg-paper px-3 py-4 text-center text-[12px] font-medium text-ink/75";
 
   return (
     <div
@@ -26,7 +26,7 @@ export function FourGuardians({
       <div className={cell}>{labels.back}</div>
       <div />
       <div className={cell}>{labels.left}</div>
-      <div className="flex min-h-16 flex-col items-center justify-center gap-2 bg-jade px-3 py-4 text-center text-[11px] font-semibold tracking-[0.08em] text-ivory">
+      <div className="flex min-h-16 flex-col items-center justify-center gap-2 bg-jade px-3 py-4 text-center text-[12px] font-semibold tracking-[0.08em] text-ivory">
         <LotusIcon className="h-5 w-5 text-gold-light" />
         {labels.center}
       </div>

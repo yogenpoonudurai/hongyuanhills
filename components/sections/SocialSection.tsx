@@ -17,7 +17,7 @@ export function SocialSection({ locale }: { locale: Locale }) {
           <h2 className="mt-3 font-display text-2xl text-ink sm:text-3xl">
             {copy.section.title}
           </h2>
-          <p className="mt-2 max-w-lg text-[15px] leading-7 text-ink/70">
+          <p className="mt-2 max-w-lg text-[16px] leading-7 text-ink/70">
             {copy.section.intro}
           </p>
         </div>
@@ -33,7 +33,7 @@ export function SocialSection({ locale }: { locale: Locale }) {
               <FacebookIcon className="h-4 w-4" />
             </span>
             <span>
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-stone">
+              <span className="block text-[12px] uppercase tracking-[0.16em] text-stone">
                 {copy.facebook.label}
               </span>
               <span className="text-sm font-medium">
@@ -53,7 +53,7 @@ export function SocialSection({ locale }: { locale: Locale }) {
               <InstagramIcon className="h-4 w-4" />
             </span>
             <span>
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-stone">
+              <span className="block text-[12px] uppercase tracking-[0.16em] text-stone">
                 {copy.instagram.label}
               </span>
               <span className="text-sm font-medium">

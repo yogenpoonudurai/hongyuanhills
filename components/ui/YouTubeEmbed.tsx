@@ -35,7 +35,7 @@ export function YouTubeEmbed({
           <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-ivory/40">
             <PlayIcon className="h-5 w-5" />
           </span>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em]">
             {comingSoon}
           </p>
         </div>

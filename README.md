@@ -164,7 +164,7 @@ Home page booking and contact page enquiries open a prefilled WhatsApp conversat
 Until handover the deployment is a private client review build:
 
 - `worker/gate.ts` protects every request with HTTP Basic Auth. Pages, images, fonts, `_next` assets, `sitemap.xml` and `/api/lead` all return `401` without credentials, because `run_worker_first = true` runs the gate before static assets.
-- Every photo carries a small "© FiraCloudTech" badge, the footer adds a FiraCloudTech copyright line, and a fixed review pill is shown. These are controlled by `NEXT_PUBLIC_REVIEW_MODE`, which is on unless set to `false`.
+- Every photo carries a small "© FiraCloudTech" badge, the footer adds a FiraCloudTech copyright line, and a review notice appears on desktop pages. These are controlled by `NEXT_PUBLIC_REVIEW_MODE`, which is on unless set to `false`.
 - Both locales emit `noindex, nofollow` in page metadata while review mode is on.
 
 ### Configure in Cloudflare Workers

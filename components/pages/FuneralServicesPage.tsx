@@ -117,7 +117,7 @@ export function FuneralServicesPage({ locale }: { locale: Locale }) {
             <h2 className="font-display text-2xl text-ink">
               {copy.urgent.title}
             </h2>
-            <p className="mt-2 max-w-2xl text-[15px] leading-7 text-ink/70">
+            <p className="mt-2 max-w-2xl text-[16px] leading-7 text-ink/70">
               {copy.urgent.body}
             </p>
           </div>
@@ -154,7 +154,7 @@ export function FuneralServicesPage({ locale }: { locale: Locale }) {
               <h3 className="mt-3 font-display text-xl text-ink">
                 {item.title}
               </h3>
-              <p className="mt-2 text-[15px] leading-7 text-ink/70">
+              <p className="mt-2 text-[16px] leading-7 text-ink/70">
                 {item.body}
               </p>
             </article>
@@ -200,7 +200,7 @@ export function FuneralServicesPage({ locale }: { locale: Locale }) {
             {copy.customs.points.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-3 text-[15px] leading-7 text-ink/75"
+                className="flex items-start gap-3 text-[16px] leading-7 text-ink/75"
               >
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
                 {point}
@@ -215,7 +215,7 @@ export function FuneralServicesPage({ locale }: { locale: Locale }) {
           <h3 className="mt-3 font-display text-2xl text-ink">
             {copy.packages.title}
           </h3>
-          <p className="mt-3 text-[15px] leading-7 text-ink/70">
+          <p className="mt-3 text-[16px] leading-7 text-ink/70">
             {copy.packages.body}
           </p>
           <p className="mt-3 text-xs leading-6 text-stone">
@@ -240,7 +240,7 @@ export function FuneralServicesPage({ locale }: { locale: Locale }) {
             {copy.checklist.items.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 border border-line bg-paper p-4 text-[15px] leading-7 text-ink/75"
+                className="flex items-start gap-3 border border-line bg-paper p-4 text-[16px] leading-7 text-ink/75"
               >
                 <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
                 {item}

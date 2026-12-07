@@ -113,8 +113,8 @@ export function HallPage({ hall, locale }: { hall: Hall; locale: Locale }) {
               key={amenity}
               className={
                 index > 0
-                  ? "border-l border-line px-4 py-2 text-center text-[11px] leading-5 text-ink/75 first:border-0 md:px-5 md:text-xs"
-                  : "px-4 py-2 text-center text-[11px] leading-5 text-ink/75 md:px-5 md:text-xs"
+                  ? "border-l border-line px-4 py-2 text-center text-[12px] leading-5 text-ink/75 first:border-0 md:px-5 md:text-xs"
+                  : "px-4 py-2 text-center text-[12px] leading-5 text-ink/75 md:px-5 md:text-xs"
               }
             >
               <CheckIcon className="mx-auto mb-2 h-4 w-4 text-gold-dark" />
@@ -140,7 +140,7 @@ export function HallPage({ hall, locale }: { hall: Hall; locale: Locale }) {
           <p className="mt-5 text-[16px] leading-8 text-ink/75 sm:text-[17px]">
             {hall.intro[locale]}
           </p>
-          <p className="mt-4 text-[15px] leading-7 text-ink/70">
+          <p className="mt-4 text-[16px] leading-7 text-ink/70">
             {hall.locationNote[locale]}
           </p>
           <ButtonLink href={bookHref} variant="secondary" target="_blank" rel="noreferrer" className="mt-7" showArrow>
@@ -188,7 +188,7 @@ export function HallPage({ hall, locale }: { hall: Hall; locale: Locale }) {
               <h3 className="mt-3 font-display text-xl text-ink">
                 {panel.name[locale]}
               </h3>
-              <p className="mt-3 text-[15px] leading-7 text-ink/70">
+              <p className="mt-3 text-[16px] leading-7 text-ink/70">
                 {panel.body[locale]}
               </p>
             </article>
@@ -252,7 +252,7 @@ export function HallPage({ hall, locale }: { hall: Hall; locale: Locale }) {
             </p>
           </div>
           <div className="border border-line bg-ivory p-6">
-            <p className="text-[10px] uppercase tracking-[0.16em] text-stone">
+            <p className="text-[12px] uppercase tracking-[0.16em] text-stone">
               {locale === "zh" ? "价格" : "Price"}
             </p>
             <p className="mt-2 font-display text-3xl text-jade">
@@ -280,7 +280,7 @@ export function HallPage({ hall, locale }: { hall: Hall; locale: Locale }) {
         <div className="container-page">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-light">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-gold-light">
                 {locale === "zh" ? "其他殿堂" : "Other Halls"}
               </p>
               <h2 className="mt-3 font-display text-3xl sm:text-4xl">
@@ -289,7 +289,7 @@ export function HallPage({ hall, locale }: { hall: Hall; locale: Locale }) {
             </div>
             <a
               href={localizedHref(locale, "/services/columbarium")}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-gold-light transition hover:text-ivory"
+              className="inline-flex items-center gap-2 py-0.5 text-sm font-semibold text-gold-light transition hover:text-ivory"
             >
               {locale === "zh" ? "返回骨灰殿" : "Back to Columbarium"}
               <ArrowRightIcon className="h-4 w-4" />
