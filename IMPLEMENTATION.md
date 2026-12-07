@@ -113,7 +113,7 @@ Build a **bilingual, statically exported Next.js site** deployed to **Cloudflare
 | Final “From RM” figures and price validity | Pricing cards | Client |
 | WhatsApp numbers and routing (general/booking/emergency) | Contact CTAs | Client |
 | Email provider and DNS records (GoDaddy email / Google / Microsoft 365) | DNS cutover | Client + developer |
-| Cloudflare account ownership and access | Pages/DNS setup | Client |
+| Cloudflare account ownership and access | Cloudflare/DNS setup | Client |
 | Video IDs after uploading to YouTube | Hall pages | Developer + client |
 | 神主牌 status (coming soon vs live) | Tablets page | Client |
 | Land tenure/permit claims | About/trust section | Client |
@@ -244,13 +244,12 @@ No database · No CMS · No server · No admin login
 
 | Resource | Free limit | Impact |
 |---|---|---|
-| Pages builds | 500/month, 1 concurrent, 20 min timeout | Fine; avoid build-per-commit |
-| Pages files | 20,000 files, 25 MiB per file | Keep videos out; images optimized |
-| Pages static traffic | Unlimited requests/bandwidth | Fine |
-| Pages custom domains | 100 per project | Fine |
-| Pages deployments | 30-day retention; 100 most recent kept | Rollback available |
-| Workers | Runtime limits depend on the configured Workers plan; sufficient for the form handler |
-| Workers Paid (optional) | From $5/month | Only if SSR or higher CPU is ever needed |
+| Workers static assets | Static asset requests are free | Fine |
+| Worker invocations | 100,000 requests/day on the Free plan | Gate during review; `/api/lead` after handover |
+| Workers Builds | Included with the Free plan | Fine for this project size |
+| Workers custom domains | Supported | Fine |
+| Workers deployments | Versions and rollbacks | Rollback available |
+| Workers Paid (optional) | From $5/month | Only if higher limits are ever needed |
 | TLS/CDN/DNS/basic DDoS | Included | Fine |
 | Turnstile | Free | Use on forms |
 | Web Analytics | Free | Use |
@@ -341,7 +340,7 @@ hongyuanhills/
 ├── package.json
 ├── next.config.mjs
 ├── tsconfig.json
-├── eslint.config.mjs
+├── biome.json
 ├── postcss.config.mjs
 ├── wrangler.toml
 ├── app/
@@ -394,8 +393,10 @@ hongyuanhills/
 │   ├── contact.ts
 │   ├── pricing.ts
 │   └── analytics.ts
-├── functions/
-│   └── api/lead.ts
+├── worker/
+│   ├── gate.ts
+│   ├── index.ts
+│   └── lead.ts
 ├── public/
 │   ├── images/optimized/...
 │   ├── fonts/...
@@ -938,7 +939,7 @@ Responses:
 | 502 | `{ "ok": false, "error": "delivery_failed", "fallback": "whatsapp" }` | Email provider failed |
 | 503 | `{ "ok": false, "error": "form_disabled", "fallback": "whatsapp" }` | Form disabled/not configured |
 
-### 12.3 Server flow (`functions/api/lead.ts`)
+### 12.3 Server flow (`worker/lead.ts`)
 
 1. Reject non-POST.
 2. Check `Origin` against `ALLOWED_ORIGINS`; reject mismatches.
@@ -1027,7 +1028,7 @@ Responses:
 - Dependabot/Renovate for npm and Actions.
 - Pin GitHub Actions by full SHA.
 - `npm audit --omit=dev` in CI; no high/critical.
-- Least-privilege Cloudflare API token if used (Pages edit only, scoped).
+- Least-privilege Cloudflare API token if used (Workers edit only, scoped).
 - Secret scanning enabled.
 - No secrets in build logs or client bundles.
 
@@ -1155,7 +1156,7 @@ Measure before claiming; budgets are targets, not guarantees.
   - output: `public/images/optimized/{name}-{width}.{ext}`
 - `<Picture>` component generates `srcset`, `sizes`, width/height, alt.
 - Hero `fetchpriority="high"`; below-fold `loading="lazy"`.
-- Keep total optimized images under the 20,000-file Pages limit (easily).
+- Keep total optimized images under the 20,000-file Workers static asset limit (easily).
 
 ### 15.4 Video pipeline
 

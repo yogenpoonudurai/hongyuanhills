@@ -87,6 +87,7 @@ export function TurnstileWidget({ siteKey, onToken }: TurnstileWidgetProps) {
     <div
       ref={containerRef}
       className="mt-1 min-h-[65px]"
+      role="group"
       aria-label="Turnstile verification"
     />
   );

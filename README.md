@@ -76,6 +76,8 @@ npm run test:unit  # Vitest: /api/lead contract
 npm run test:e2e   # Playwright: requires a built out/ directory
 ```
 
+Linting uses Biome (`biome.json`).
+
 Playwright covers both locales, mobile overflow, the mobile drawer, image loading, contact CTAs and axe accessibility checks.
 
 

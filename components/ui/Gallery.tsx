@@ -101,6 +101,7 @@ export function Gallery({
         ))}
       </div>
 
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: native dialog closes on Escape and the close button is keyboard accessible */}
       <dialog
         ref={dialogRef}
         onClose={() => setActive(null)}
