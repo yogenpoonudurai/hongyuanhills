@@ -147,7 +147,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <p className="font-display text-5xl text-gold-dark">
                 {value.name}
               </p>
-              <p className="mt-4 text-[15px] leading-7 text-ink/70">
+              <p className="mt-4 text-[16px] leading-7 text-ink/70">
                 {value.body}
               </p>
             </article>
@@ -175,7 +175,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
                     <h3 className="font-display text-xl text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-[15px] leading-7 text-ink/70">
+                    <p className="mt-2 text-[16px] leading-7 text-ink/70">
                       {item.body}
                     </p>
                   </div>
@@ -202,7 +202,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
               </p>
             ))}
           </div>
-          <p className="mt-6 flex items-start gap-2 text-[15px] leading-7 text-ink/70">
+          <p className="mt-6 flex items-start gap-2 text-[16px] leading-7 text-ink/70">
             <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-dark" />
             {copy.planning.note}
           </p>

@@ -108,7 +108,7 @@ export function PrePlanningPage({ locale }: { locale: Locale }) {
               <h3 className="mt-4 font-display text-xl text-ink">
                 {item.title}
               </h3>
-              <p className="mt-2 text-[15px] leading-7 text-ink/70">
+              <p className="mt-2 text-[16px] leading-7 text-ink/70">
                 {item.body}
               </p>
             </article>
@@ -134,7 +134,7 @@ export function PrePlanningPage({ locale }: { locale: Locale }) {
                 <h3 className="mt-3 font-display text-xl text-ink">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[15px] leading-7 text-ink/70">
+                <p className="mt-2 text-[16px] leading-7 text-ink/70">
                   {step.body}
                 </p>
               </article>
@@ -205,7 +205,7 @@ export function PrePlanningPage({ locale }: { locale: Locale }) {
             </p>
             <h2 className="section-title">{copy.form.title}</h2>
             <p className="section-copy">{copy.form.intro}</p>
-            <p className="mt-6 text-[15px] leading-7 text-ink/70">
+            <p className="mt-6 text-[16px] leading-7 text-ink/70">
               {copy.cta.body}
             </p>
             <ButtonLink

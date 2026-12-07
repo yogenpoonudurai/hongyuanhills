@@ -59,8 +59,8 @@ export function ThemeSwitch({ locale }: { locale: Locale }) {
             onClick={() => applyTheme(value)}
             className={
               active
-                ? "inline-flex min-h-8 items-center rounded-full bg-gold-light px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-jade-deep"
-                : "inline-flex min-h-8 items-center rounded-full px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-ivory/70 transition hover:text-ivory"
+                ? "inline-flex min-h-8 items-center rounded-full bg-gold-light px-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-jade-deep"
+                : "inline-flex min-h-8 items-center rounded-full px-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-ivory/70 transition hover:text-ivory"
             }
           >
             {copy[value]}

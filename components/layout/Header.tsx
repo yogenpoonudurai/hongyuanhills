@@ -78,7 +78,7 @@ export function Header({ locale }: { locale: Locale }) {
       >
         <div
           className={cn(
-            "container-page flex h-10 items-center justify-between text-[11px] tracking-[0.12em]",
+            "container-page flex h-10 items-center justify-between text-[12px] tracking-[0.12em]",
             transparent ? "text-ivory/70" : "text-stone",
           )}
         >
@@ -86,7 +86,7 @@ export function Header({ locale }: { locale: Locale }) {
             <a
               href={telHref(contact.phone24h)}
               className={cn(
-                "flex items-center gap-2 transition",
+                "flex items-center gap-2 py-1 transition",
                 transparent ? "hover:text-gold-light" : "hover:text-jade",
               )}
             >
@@ -98,7 +98,7 @@ export function Header({ locale }: { locale: Locale }) {
             <a
               href={`mailto:${contact.email}`}
               className={cn(
-                "flex items-center gap-2 transition",
+                "flex items-center gap-2 py-1 transition",
                 transparent ? "hover:text-gold-light" : "hover:text-jade",
               )}
             >
@@ -111,7 +111,7 @@ export function Header({ locale }: { locale: Locale }) {
             <a
               href={switchHref}
               className={cn(
-                "font-semibold transition",
+                "py-1 font-semibold transition",
                 transparent
                   ? "text-gold-light hover:text-ivory"
                   : "text-jade hover:text-gold",
@@ -144,7 +144,7 @@ export function Header({ locale }: { locale: Locale }) {
               key={item.id}
               href={localizedHref(locale, item.href)}
               className={cn(
-                "text-[13px] font-medium tracking-[0.08em] transition",
+                "text-[14px] font-medium tracking-[0.08em] py-1 transition",
                 transparent
                   ? "text-ivory/80 hover:text-gold-light"
                   : "text-ink/80 hover:text-jade",
@@ -156,7 +156,7 @@ export function Header({ locale }: { locale: Locale }) {
           <details className="group relative">
             <summary
               className={cn(
-                "flex cursor-pointer list-none items-center gap-1 text-[13px] font-medium tracking-[0.08em] transition [&::-webkit-details-marker]:hidden",
+                "flex cursor-pointer list-none items-center gap-1 text-[14px] font-medium tracking-[0.08em] py-1 transition [&::-webkit-details-marker]:hidden",
                 transparent
                   ? "text-ivory/80 hover:text-gold-light"
                   : "text-ink/80 hover:text-jade",
@@ -165,12 +165,12 @@ export function Header({ locale }: { locale: Locale }) {
               {copy.navServices}
               <ChevronDownIcon className="h-3.5 w-3.5 transition group-open:rotate-180" />
             </summary>
-            <div className="absolute left-1/2 top-[calc(100%+0.9rem)] w-64 -translate-x-1/2 border border-line bg-paper p-2 shadow-xl shadow-ink/5">
+            <div className="absolute left-1/2 top-[calc(100%+0.4rem)] w-64 -translate-x-1/2 border border-line bg-paper p-2 shadow-xl shadow-ink/5">
               {servicesMenu.map((item) => (
                 <a
                   key={item.id}
                   href={localizedHref(locale, item.href)}
-                  className="block px-3 py-2.5 text-[13px] text-ink/80 transition hover:bg-ivory hover:text-jade"
+                  className="block px-3 py-2.5 text-[14px] text-ink/80 transition hover:bg-ivory hover:text-jade"
                 >
                   {item.label[locale]}
                 </a>
@@ -262,14 +262,14 @@ export function Header({ locale }: { locale: Locale }) {
                     key={item.id}
                     href={localizedHref(locale, item.href)}
                     onClick={() => setOpen(false)}
-                    className="block border-b border-line/60 py-3.5 text-[15px] font-medium text-ink"
+                    className="block border-b border-line/60 py-3.5 text-[16px] font-medium text-ink"
                   >
                     {item.label[locale]}
                   </a>
                 ))}
               </div>
 
-              <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.26em] text-stone">
+              <p className="mt-7 text-[12px] font-semibold uppercase tracking-[0.26em] text-stone">
                 {copy.navServices}
               </p>
               <div className="mt-2 space-y-1">

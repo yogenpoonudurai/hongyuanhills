@@ -86,7 +86,7 @@ export function NewsArticlePage({
       />
 
       <article className="container-page max-w-3xl py-16 md:py-24">
-        <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-stone">
+        <div className="flex flex-wrap items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-stone">
           <span>{post.category[locale]}</span>
           <span aria-hidden="true">·</span>
           <time dateTime={post.date}>
@@ -117,7 +117,7 @@ export function NewsArticlePage({
 
         <a
           href={newsHref}
-          className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-jade transition hover:text-gold"
+          className="mt-10 inline-flex items-center gap-2 py-1 text-sm font-semibold text-jade transition hover:text-gold"
         >
           <ArrowRightIcon className="h-4 w-4 rotate-180" />
           {copy.article.back}

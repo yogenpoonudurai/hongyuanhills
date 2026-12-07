@@ -31,7 +31,7 @@ export function Footer({ locale }: { locale: Locale }) {
               <span className="font-display text-2xl tracking-[0.14em]">
                 {copy.brand.name}
               </span>
-              <span className="mt-1 text-[9px] font-semibold tracking-[0.38em] text-gold-light">
+              <span className="mt-1 text-[10px] font-semibold tracking-[0.38em] text-gold-light">
                 {copy.brand.latin}
               </span>
             </span>
@@ -43,7 +43,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <LanguageSwitchLink
             locale={locale}
             label={copy.otherLangLabel}
-            className="mt-5 inline-flex text-xs font-semibold tracking-[0.14em] text-gold-light transition hover:text-ivory"
+            className="mt-5 inline-flex py-1 text-xs font-semibold tracking-[0.14em] text-gold-light transition hover:text-ivory"
           />
           <div className="mt-5 flex items-center gap-2">
             <a
@@ -68,7 +68,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div>
-          <h2 className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-light">
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.26em] text-gold-light">
             {copy.footer.quickLinks}
           </h2>
           <ul className="mt-5 space-y-3">
@@ -76,7 +76,7 @@ export function Footer({ locale }: { locale: Locale }) {
               <li key={item.id}>
                 <a
                   href={localizedHref(locale, item.href)}
-                  className="text-sm text-ivory/75 transition hover:text-gold-light"
+                  className="inline-block py-0.5 text-sm text-ivory/75 transition hover:text-gold-light"
                 >
                   {item.label[locale]}
                 </a>
@@ -86,14 +86,14 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div>
-          <h2 className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-light">
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.26em] text-gold-light">
             {copy.footer.contact}
           </h2>
           <ul className="mt-5 space-y-3 text-sm text-ivory/75">
             <li>
               <a
                 href={telHref(contact.phone24h)}
-                className="flex items-start gap-2.5 transition hover:text-gold-light"
+                className="flex items-start gap-2.5 py-1 transition hover:text-gold-light"
               >
                 <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
                 <span>
@@ -106,7 +106,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <li>
               <a
                 href={telHref(contact.phoneOffice)}
-                className="flex items-start gap-2.5 transition hover:text-gold-light"
+                className="flex items-start gap-2.5 py-1 transition hover:text-gold-light"
               >
                 <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
                 <span>
@@ -121,7 +121,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 href={waLink(copy.whatsapp.general)}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2.5 transition hover:text-gold-light"
+                className="flex items-center gap-2.5 py-1 transition hover:text-gold-light"
               >
                 <WhatsAppIcon className="h-4 w-4 shrink-0 text-gold-light" />
                 {copy.labels.whatsapp}
@@ -130,7 +130,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <li>
               <a
                 href={`mailto:${contact.email}`}
-                className="flex items-center gap-2.5 transition hover:text-gold-light"
+                className="flex items-center gap-2.5 py-1 transition hover:text-gold-light"
               >
                 <MailIcon className="h-4 w-4 shrink-0 text-gold-light" />
                 {contact.email}
@@ -140,7 +140,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </div>
 
         <div>
-          <h2 className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-light">
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.26em] text-gold-light">
             {copy.footer.visit}
           </h2>
           <ul className="mt-5 space-y-4 text-sm text-ivory/75">
@@ -150,11 +150,11 @@ export function Footer({ locale }: { locale: Locale }) {
                   href={mapsUrl(address.value)}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-start gap-2.5 transition hover:text-gold-light"
+                  className="flex items-start gap-2.5 py-1 transition hover:text-gold-light"
                 >
                   <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
                   <span>
-                    <span className="block text-[11px] uppercase tracking-[0.12em] text-ivory/70">
+                    <span className="block text-[12px] uppercase tracking-[0.12em] text-ivory/70">
                       {address.label}
                     </span>
                     {address.value}
@@ -165,7 +165,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <li className="flex items-start gap-2.5">
               <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
               <span>
-                <span className="block text-[11px] uppercase tracking-[0.12em] text-ivory/70">
+                <span className="block text-[12px] uppercase tracking-[0.12em] text-ivory/70">
                   {copy.labels.hours}
                 </span>
                 {copy.hours.value}
@@ -176,11 +176,11 @@ export function Footer({ locale }: { locale: Locale }) {
       </div>
 
       <div className="border-t border-ivory/20">
-        <div className="container-page flex flex-col gap-2 py-5 text-[11px] text-ivory/60 md:flex-row md:items-center md:justify-between">
+        <div className="container-page flex flex-col gap-2 py-5 text-[12px] text-ivory/60 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {copy.brand.name} · {copy.brand.latin}. {copy.footer.rights}.
             {REVIEW_MODE ? (
-              <span className="mt-1 block text-[10px] text-ivory/60">
+              <span className="mt-1 block text-[12px] text-ivory/60">
                 {copy.footer.reviewLine}
               </span>
             ) : null}
@@ -188,7 +188,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={localizedHref(locale, "/privacy-policy")}
-              className="transition hover:text-gold-light"
+              className="inline-block py-1 transition hover:text-gold-light"
             >
               {copy.footer.privacy}
             </a>
@@ -197,7 +197,7 @@ export function Footer({ locale }: { locale: Locale }) {
             </span>
             <a
               href={localizedHref(locale, "/terms")}
-              className="transition hover:text-gold-light"
+              className="inline-block py-1 transition hover:text-gold-light"
             >
               {copy.footer.terms}
             </a>

@@ -92,7 +92,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
             className="border border-line bg-paper p-5 transition hover:border-gold/60"
           >
             <PhoneIcon className="h-5 w-5 text-jade" />
-            <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-stone">
+            <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-stone">
               {ui.labels.phone24}
             </p>
             <p className="mt-1 text-sm font-semibold text-ink">
@@ -104,7 +104,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
             className="border border-line bg-paper p-5 transition hover:border-gold/60"
           >
             <PhoneIcon className="h-5 w-5 text-jade" />
-            <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-stone">
+            <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-stone">
               {ui.labels.officePhone}
             </p>
             <p className="mt-1 text-sm font-semibold text-ink">
@@ -118,7 +118,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
             className="border border-line bg-paper p-5 transition hover:border-gold/60"
           >
             <WhatsAppIcon className="h-5 w-5 text-jade" />
-            <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-stone">
+            <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-stone">
               {ui.labels.whatsapp}
             </p>
             <p className="mt-1 text-sm font-semibold text-ink">
@@ -130,7 +130,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
             className="border border-line bg-paper p-5 transition hover:border-gold/60"
           >
             <MailIcon className="h-5 w-5 text-jade" />
-            <p className="mt-4 text-[10px] uppercase tracking-[0.16em] text-stone">
+            <p className="mt-4 text-[12px] uppercase tracking-[0.16em] text-stone">
               {ui.labels.email}
             </p>
             <p className="mt-1 break-all text-sm font-semibold text-ink">
@@ -151,7 +151,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
             {copy.directions.points.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-3 text-[15px] leading-7 text-ink/75"
+                className="flex items-start gap-3 text-[16px] leading-7 text-ink/75"
               >
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
                 {point}
@@ -159,7 +159,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
             ))}
           </ul>
           <div className="mt-6 border border-line bg-paper p-5">
-            <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-stone">
+            <p className="flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-stone">
               <ClockIcon className="h-4 w-4" />
               {ui.labels.hours}
             </p>
@@ -178,11 +178,11 @@ export function ContactPage({ locale }: { locale: Locale }) {
               rel="noreferrer"
               className="group block border border-line bg-paper p-5 transition hover:border-gold/60"
             >
-              <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-jade">
+              <span className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-jade">
                 <MapPinIcon className="h-4 w-4" />
                 {address.label}
               </span>
-              <p className="mt-3 text-[15px] leading-7 text-ink/75">
+              <p className="mt-3 text-[16px] leading-7 text-ink/75">
                 {address.value}
               </p>
               <span className="mt-3 inline-flex text-xs font-semibold text-jade transition group-hover:text-gold">

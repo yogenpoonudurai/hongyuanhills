@@ -14,7 +14,7 @@ export function ChapterNav({ items, label }: ChapterNavProps) {
           <a
             key={item.id}
             href={`#${item.id}`}
-            className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.14em] text-ink/70 transition hover:text-jade"
+            className="whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.14em] text-ink/70 transition hover:text-jade"
           >
             {item.label}
           </a>

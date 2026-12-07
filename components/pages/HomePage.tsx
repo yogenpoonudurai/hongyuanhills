@@ -121,14 +121,14 @@ export function HomePage({ locale }: { locale: Locale }) {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/30 to-jade-deep/95" />
         <ReviewBadge className="absolute bottom-4 right-4 md:bottom-6 md:right-6" />
-        <span aria-hidden="true" className="absolute right-6 top-1/3 hidden [writing-mode:vertical-rl] text-[9px] tracking-[0.4em] text-ivory/55 md:block">
+        <span aria-hidden="true" className="absolute right-6 top-1/3 hidden [writing-mode:vertical-rl] text-[10px] tracking-[0.4em] text-ivory/55 md:block">
           HONG YUAN HILLS · KLUANG
         </span>
 
         <div className="container-page pb-14 pt-40 md:pb-24">
           <div className="flex items-center gap-3">
             <Image src="/images/client-logo.avif" alt="" aria-hidden="true" width={32} height={32} className="h-8 w-8 shrink-0 object-contain" />
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-light">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.28em] text-gold-light">
               {copy.hero.eyebrow}
             </p>
           </div>
@@ -146,13 +146,13 @@ export function HomePage({ locale }: { locale: Locale }) {
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="text-sm text-ivory/80 underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
+              className="py-1 text-sm text-ivory/80 underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
             >
               {copy.hero.secondary}
             </a>
           </div>
 
-          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-ivory/15 pt-5 text-[10px] tracking-[0.14em] text-ivory/55">
+          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-ivory/15 pt-5 text-[12px] tracking-[0.14em] text-ivory/55">
             {copy.trust.map((item) => (
               <span key={item.label}>
                 {item.value} · {item.label}
@@ -160,7 +160,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             ))}
           </div>
 
-          <div className="mt-8 flex items-center gap-3 text-[9px] uppercase tracking-[0.22em] text-ivory/60">
+          <div className="mt-8 flex items-center gap-3 text-[12px] uppercase tracking-[0.22em] text-ivory/60">
             <span className="h-8 w-px bg-ivory/20" />
             {isZh ? "向下探索" : "Scroll"}
           </div>
@@ -191,7 +191,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               {copy.about.points.map((point) => (
                 <span
                   key={point}
-                  className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-jade"
+                  className="inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.14em] text-jade"
                 >
                   <span className="h-1 w-1 rounded-full bg-seal" />
                   {point}
@@ -200,7 +200,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             <a
               href={localizedHref(locale, "/about")}
-              className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-jade transition hover:text-gold"
+              className="mt-10 inline-flex items-center gap-2 py-1 text-sm font-semibold text-jade transition hover:text-gold"
             >
               {copy.about.cta}
               <ArrowRightIcon className="h-4 w-4" />
@@ -215,7 +215,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               height={aboutImages.hero.height}
               className="aspect-[4/3] overflow-hidden"
             />
-            <p className="mt-3 text-[9px] uppercase tracking-[0.2em] text-stone">
+            <p className="mt-3 text-[12px] uppercase tracking-[0.2em] text-stone">
               Hong Yuan Hills · Kluang
             </p>
           </div>
@@ -248,13 +248,13 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
             <a
               href={localizedHref(locale, "/services/feng-shui-grounds")}
-              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-gold-light transition hover:text-ivory"
+              className="mt-8 inline-flex items-center gap-2 py-1 text-sm font-semibold text-gold-light transition hover:text-ivory"
             >
               {copy.grounds.cta}
               <ArrowRightIcon className="h-4 w-4" />
             </a>
           </div>
-          <ul className="space-y-3 text-[10px] uppercase tracking-[0.14em] text-ivory/60 md:text-right">
+          <ul className="space-y-3 text-[12px] uppercase tracking-[0.14em] text-ivory/60 md:text-right">
             {copy.grounds.points.map((point) => (
               <li key={point}>{point}</li>
             ))}
@@ -285,7 +285,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 )}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-stone">
+                  <span className="text-[12px] uppercase tracking-[0.16em] text-stone">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <ArrowRightIcon className="h-4 w-4 text-jade transition group-hover:translate-x-1" />
@@ -293,10 +293,10 @@ export function HomePage({ locale }: { locale: Locale }) {
                 <h3 className="mt-4 font-display text-3xl text-ink sm:text-4xl">
                   {item.title}
                 </h3>
-                <p className="mt-3 max-w-sm text-[15px] leading-7 text-ink/70">
+                <p className="mt-3 max-w-sm text-[16px] leading-7 text-ink/70">
                   {item.body}
                 </p>
-                <span className="mt-4 inline-block text-[10px] uppercase tracking-[0.16em] text-jade">
+                <span className="mt-4 inline-block text-[12px] uppercase tracking-[0.16em] text-jade">
                   {item.cta}
                 </span>
               </a>
@@ -317,7 +317,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
             <a
               href={localizedHref(locale, "/services/columbarium")}
-              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-jade transition hover:text-gold"
+              className="mt-8 inline-flex items-center gap-2 py-1 text-sm font-semibold text-jade transition hover:text-gold"
             >
               {isZh ? "查看全部殿堂" : "All halls"}
               <ArrowRightIcon className="h-4 w-4" />
@@ -339,17 +339,17 @@ export function HomePage({ locale }: { locale: Locale }) {
                       className="h-px w-8"
                       style={{ backgroundColor: hall.accent }}
                     />
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-stone">
+                    <span className="text-[12px] uppercase tracking-[0.16em] text-stone">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <h3 className="mt-4 font-display text-4xl leading-none text-ink sm:text-5xl">
                     {hall.name[locale]}
                   </h3>
-                  <p className="mt-3 text-[10px] uppercase tracking-[0.14em] text-jade">
+                  <p className="mt-3 text-[12px] uppercase tracking-[0.14em] text-jade">
                     {hall.tagline[locale]}
                   </p>
-                  <p className="mt-4 max-w-md text-[15px] leading-7 text-ink/70">
+                  <p className="mt-4 max-w-md text-[16px] leading-7 text-ink/70">
                     {hall.summary[locale]}
                   </p>
                   <div className="mt-5 flex flex-wrap items-center gap-5">
@@ -364,7 +364,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                         locale,
                         `/services/columbarium/${hall.slug}`,
                       )}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-jade transition hover:text-gold"
+                      className="inline-flex items-center gap-1.5 py-1 text-xs font-semibold text-jade transition hover:text-gold"
                     >
                       {copy.halls.cta}
                       <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -424,13 +424,13 @@ export function HomePage({ locale }: { locale: Locale }) {
             {copy.preplanning.steps.map((step, index) => (
               <li key={step.title} className="relative pb-10 pl-8 last:pb-0">
                 <span className="absolute -left-[4px] top-2 h-2 w-2 rounded-full bg-seal" />
-                <span className="text-[10px] uppercase tracking-[0.16em] text-stone">
+                <span className="text-[12px] uppercase tracking-[0.16em] text-stone">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 font-display text-2xl text-ink">
                   {step.title}
                 </h3>
-                <p className="mt-2 max-w-lg text-[15px] leading-7 text-ink/70">
+                <p className="mt-2 max-w-lg text-[16px] leading-7 text-ink/70">
                   {step.body}
                 </p>
               </li>
@@ -451,7 +451,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </p>
             <a
               href={localizedHref(locale, "/news")}
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-jade transition hover:text-gold"
+              className="mt-6 inline-flex items-center gap-2 py-1 text-sm font-semibold text-jade transition hover:text-gold"
             >
               {newsUi.home.cta}
               <ArrowRightIcon className="h-4 w-4" />
@@ -467,12 +467,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               >
                 <time
                   dateTime={post.date}
-                  className="text-[10px] uppercase tracking-[0.14em] text-stone"
+                  className="text-[12px] uppercase tracking-[0.14em] text-stone"
                 >
                   {formatNewsDate(post.date, locale)}
                 </time>
                 <div>
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-jade">
+                  <span className="text-[12px] uppercase tracking-[0.14em] text-jade">
                     {post.category[locale]}
                   </span>
                   <h3 className="mt-1 font-display text-xl text-ink transition group-hover:text-jade">
@@ -503,7 +503,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   {item.q}
                   <ChevronDownIcon className="h-4 w-4 shrink-0 text-jade transition group-open:rotate-180" />
                 </summary>
-                <p className="mt-4 max-w-2xl pr-8 text-[15px] leading-7 text-ink/70">
+                <p className="mt-4 max-w-2xl pr-8 text-[16px] leading-7 text-ink/70">
                   {item.a}
                 </p>
               </details>
@@ -536,7 +536,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm text-ivory/75 underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
+                className="py-1 text-sm text-ivory/75 underline decoration-gold/40 underline-offset-8 transition hover:text-gold-light"
               >
                 {ui.cta.whatsapp}
               </a>
@@ -555,21 +555,21 @@ export function HomePage({ locale }: { locale: Locale }) {
                 rel="noreferrer"
                 className="group block"
               >
-                <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-gold-light">
+                <span className="flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-gold-light">
                   <MapPinIcon className="h-3.5 w-3.5" />
                   {address.label}
                 </span>
-                <p className="mt-2 text-[15px] leading-7 text-ivory/70 transition group-hover:text-ivory">
+                <p className="mt-2 text-[16px] leading-7 text-ivory/70 transition group-hover:text-ivory">
                   {address.value}
                 </p>
               </a>
             ))}
             <div>
-              <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-gold-light">
+              <span className="flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-gold-light">
                 <ClockIcon className="h-3.5 w-3.5" />
                 {ui.labels.hours}
               </span>
-              <p className="mt-2 text-[15px] leading-7 text-ivory/70">
+              <p className="mt-2 text-[16px] leading-7 text-ivory/70">
                 {ui.hours.value}
               </p>
               <p className="mt-1 text-xs text-ivory/65">
@@ -579,14 +579,14 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div className="flex flex-wrap items-center gap-5 text-xs text-ivory/60">
               <a
                 href={phoneHref}
-                className="inline-flex items-center gap-1.5 hover:text-gold-light"
+                className="inline-flex items-center gap-1.5 py-1 hover:text-gold-light"
               >
                 <PhoneIcon className="h-3.5 w-3.5" />
                 {contact.phone24hDisplay}
               </a>
               <a
                 href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-1.5 hover:text-gold-light"
+                className="inline-flex items-center gap-1.5 py-1 hover:text-gold-light"
               >
                 <MailIcon className="h-3.5 w-3.5" />
                 {contact.email}
@@ -595,7 +595,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-gold-light"
+                className="inline-flex items-center gap-1.5 py-1 hover:text-gold-light"
               >
                 <WhatsAppIcon className="h-3.5 w-3.5" />
                 WhatsApp
