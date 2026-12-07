@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { onRequestPost } from "../../functions/api/lead";
+import { onRequestPost } from "../../worker/lead";
 
 const origin = "http://localhost:4175";
 const turnstileUrl =

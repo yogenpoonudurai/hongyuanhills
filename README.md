@@ -9,8 +9,8 @@ Bilingual (Chinese / English) marketing site for Hong Yuan Hills (宏缘宝地),
 
 - No CMS. Content lives in the repository as typed TypeScript and MDX.
 - No WordPress, Framer or VPS.
-- Static-export Next.js deployed to Cloudflare Pages (free tier).
-- Forms use one Cloudflare Pages Function at `/api/lead` (Turnstile + Resend).
+- Static-export Next.js deployed to Cloudflare Workers static assets (free tier).
+- Forms use one Worker route at `/api/lead` (Turnstile + Resend).
 - Chinese at `/`; English at `/en`.
 - “From RM” prices are `null` until the client approves figures; the UI shows “Price on request”.
 - WhatsApp/phone values come from environment variables; `lib/contact.ts` has temporary live-number fallbacks.
@@ -31,7 +31,7 @@ npm run preview:local
 
 Open **http://localhost:8788**.
 
-This builds with Cloudflare’s public Turnstile test site key and starts the Cloudflare Pages runtime, so the static pages **and** the `/api/lead` form endpoint work. `.dev.vars` is configured with the test Turnstile secret, `EMAIL_TRANSPORT=noop` and a test inbox, so submitting the form shows the success state but sends no real email.
+This builds with Cloudflare’s public Turnstile test site key and starts the Cloudflare Workers runtime, so the static pages **and** the `/api/lead` form endpoint work. `.dev.vars` is configured with the test Turnstile secret, `EMAIL_TRANSPORT=noop` and a test inbox, so submitting the form shows the success state but sends no real email.
 
 ### Hot-reload UI only
 
@@ -39,12 +39,12 @@ This builds with Cloudflare’s public Turnstile test site key and starts the Cl
 npm run dev
 ```
 
-Open http://localhost:3000. This is the fastest way to edit UI, but Cloudflare Pages Functions are not available, so `/api/lead` will not work. Use the full preview to test forms.
+Open http://localhost:3000. This is the fastest way to edit UI, but the Worker runtime is not available, so `/api/lead` will not work. Use the full preview to test forms.
 
 ### Reuse an existing build
 
 ```sh
-npm run dev:pages
+npm run dev:worker
 ```
 
 Serves the existing `out/` on http://localhost:8788. Run `npm run preview:local` again after changing content.
@@ -123,25 +123,35 @@ Copy `.env.example` to `.env.local` and fill in what the client supplies:
 - Resend key and lead inbox (when forms ship)
 - optional analytics IDs
 
-`NEXT_PUBLIC_*` values are visible in the browser and require a rebuild when changed. Server secrets belong in Cloudflare Pages environment variables, never in the repo.
+`NEXT_PUBLIC_*` values are visible in the browser and require a rebuild when changed. Server secrets belong in Cloudflare Worker secrets, never in the repo.
 
-## Cloudflare Pages deployment
+## Cloudflare Workers deployment
 
-1. Create a Pages project connected to the Git repository.
+The site is a Worker with static assets:
+
+- `worker/index.ts` is the entry point.
+- `wrangler.toml` serves the Next.js export from `out/` through the `ASSETS` binding.
+- `run_worker_first = true` sends every request through the gate during review.
+- `workers_dev = true` gives the project its `https://<name>.<account>.workers.dev` URL.
+
+1. Create a Worker with Workers Builds connected to the Git repository, or reuse the existing `hongyuanhills` Worker.
 2. Build command: `npm run build`.
-3. Build output directory: `out`.
+3. Deploy command: `npx wrangler deploy` (the Workers Builds default).
 4. Set `NODE_VERSION=22` and the environment variables.
-5. Add custom domains `hongyuanhills.com` and `www.hongyuanhills.com`.
-6. Keep the domain registered at GoDaddy, but point its nameservers to Cloudflare for the apex domain. Export and preserve MX/SPF/DKIM/DMARC records before switching.
+5. Workers Builds keeps build-time and runtime variables separate:
+   - Build variables: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_REVIEW_MODE`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, and the contact numbers.
+   - Runtime variables and secrets: `SITE_GATE_*`, `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `FROM_EMAIL`, `LEAD_NOTIFICATION_EMAIL`, `ALLOWED_ORIGINS`, `FORM_ENABLED`, `EMAIL_TRANSPORT`.
+6. Add custom domains `hongyuanhills.com` and `www.hongyuanhills.com` after handover.
+7. Keep the domain registered at GoDaddy, but point its nameservers to Cloudflare for the apex domain. Export and preserve MX/SPF/DKIM/DMARC records before switching.
 
-Local Pages Functions preview:
+Local Worker preview:
 
 ```sh
 npm run build
-npx wrangler pages dev out
+npx wrangler dev --port 8788
 ```
 
-Copy `.dev.vars.example` to `.dev.vars` for local function secrets.
+Copy `.dev.vars.example` to `.dev.vars` for local Worker secrets.
 
 For local form testing, set `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` in `.env.local` before building, and set `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA` in `.dev.vars`. These are Cloudflare's public always-pass test keys. Use `EMAIL_TRANSPORT=noop` so no real emails are sent.
 
@@ -151,22 +161,24 @@ Home page booking and contact page enquiries open a prefilled WhatsApp conversat
 
 Until handover the deployment is a private client review build:
 
-- `functions/_middleware.ts` protects every request with HTTP Basic Auth. Pages, images, fonts, `_next` assets, `sitemap.xml` and `/api/lead` all return `401` without credentials, so anonymous crawlers cannot scrape the site.
+- `worker/gate.ts` protects every request with HTTP Basic Auth. Pages, images, fonts, `_next` assets, `sitemap.xml` and `/api/lead` all return `401` without credentials, because `run_worker_first = true` runs the gate before static assets.
 - Every photo carries a small "© FiraCloudTech" badge, the footer adds a FiraCloudTech copyright line, and a fixed review pill is shown. These are controlled by `NEXT_PUBLIC_REVIEW_MODE`, which is on unless set to `false`.
 - Both locales emit `noindex, nofollow` in page metadata while review mode is on.
 
-### Configure in Cloudflare Pages
+### Configure in Cloudflare Workers
 
-Set these on the Pages project (Production, and Preview if used):
+Set these on the Worker (Production):
 
 | Variable | Value | Notes |
 | --- | --- | --- |
-| `SITE_GATE_ENABLED` | `true` | Set `false` at handover and deploy the change. |
+| `SITE_GATE_ENABLED` | `true` | Set `false` at handover and redeploy. |
 | `SITE_GATE_USERNAME` | Client-facing username | Plain variable. |
-| `SITE_GATE_PASSWORD` | Strong password | Add as an encrypted variable. |
-| `NEXT_PUBLIC_REVIEW_MODE` | `true` | Build-time. Set `false` and redeploy at handover. |
+| `SITE_GATE_PASSWORD` | Strong password | Add as an encrypted secret. |
+| `NEXT_PUBLIC_REVIEW_MODE` | `true` | Build variable. Set `false`, rebuild and redeploy at handover. |
 
-Also set **Settings → Functions → Fail mode** to **Fail closed**. With fail-open, exhausted Functions quota would serve static files without the gate.
+Workers Builds does not share build-time and runtime variables. Put `NEXT_PUBLIC_*` values in the build variables, and gate or form secrets in the runtime variables and secrets.
+
+If the gate cannot run, the Worker does not serve assets, so the site fails closed.
 
 Share the deployment URL and credentials with the client out of band.
 
@@ -180,13 +192,14 @@ curl -i http://localhost:8788/                        # 401
 curl -i -u review:client-review http://localhost:8788/  # 200
 ```
 
-`npm run dev` runs Next without the Pages runtime, so the gate only applies to the Pages build.
+`npm run dev` runs Next without the Worker runtime, so the gate only applies to the Worker build.
 
 ### Handover
 
-1. Set `SITE_GATE_ENABLED=false` in the Pages dashboard and deploy the change to disable the gate.
-2. Set `NEXT_PUBLIC_REVIEW_MODE=false` and redeploy so the badges, footer line and review pill disappear and indexing is allowed again.
-3. Optionally delete `SITE_GATE_USERNAME` and `SITE_GATE_PASSWORD`.
+1. Set `SITE_GATE_ENABLED=false` and redeploy to disable the gate.
+2. Set `NEXT_PUBLIC_REVIEW_MODE=false`, rebuild and redeploy so the badges, footer line and review pill disappear and indexing is allowed again.
+3. Remove `run_worker_first = true` from `wrangler.toml` so assets are served directly and only `/api/lead` invokes the Worker.
+4. Optionally delete `SITE_GATE_USERNAME` and `SITE_GATE_PASSWORD`.
 
 ## Repository notes
 
